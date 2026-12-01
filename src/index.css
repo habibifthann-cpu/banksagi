@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Brand Surfaces & Neutrals */
+  --color-sagi-cream: #FAF6F0;
+  --color-sagi-cream-soft: #FDF9F3;
+  --color-sagi-sand: #F3ECE1;
+  --color-sagi-sand-dark: #E8DDD0;
+  --color-sagi-border: #E6DACB;
+
+  /* Espresso / Dark Brown Hierarchy */
+  --color-sagi-brown-950: #1D0F07;
+  --color-sagi-brown-900: #2C180B;
+  --color-sagi-brown-800: #3D2312;
+  --color-sagi-brown-700: #573A26;
+  --color-sagi-brown-600: #785F4D;
+  --color-sagi-brown-500: #967E6B;
+  --color-sagi-brown-300: #CBBBA9;
+
+  /* Amber / Gold Accents */
+  --color-sagi-gold-600: #B4771F;
+  --color-sagi-gold-500: #CC8E2E;
+  --color-sagi-gold-400: #DFA443;
+  --color-sagi-gold-100: #F8ECD8;
+
+  /* Semantic Status Colors */
+  --color-sagi-success: #1E7E4E;
+  --color-sagi-success-bg: #EAF6EF;
+  --color-sagi-danger: #B83B2B;
+  --color-sagi-danger-bg: #FBECE9;
+
+  /* Shadows */
+  --shadow-sagi-card: 0 4px 20px -2px rgba(44, 24, 11, 0.06);
+  --shadow-sagi-elevated: 0 12px 32px -4px rgba(44, 24, 11, 0.12);
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-sagi-cream);
+    color: var(--color-sagi-brown-900);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
