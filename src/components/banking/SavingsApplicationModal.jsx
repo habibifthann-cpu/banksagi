@@ -1,15 +1,18 @@
 import { useEffect, useState } from 'react';
-import { CheckCircle2, Info, X } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Info, X } from 'lucide-react';
 import { SAVINGS_PRODUCTS } from '../../data/savingsProducts';
-import { DEPOSIT_MATURITY_OPTIONS, DEPOSIT_TENORS } from '../../utils/financeCalculators';
 import { formatDateTimeID, formatRupiah } from '../../utils/formatters';
 import { getSavingsApplications, saveSavingsApplication } from '../../utils/storage';
+
+const INTERNAL_SAVINGS_PRODUCTS = SAVINGS_PRODUCTS.filter(
+  (item) => item.slug === 'sagi-simpan' || item.slug === 'sagi-simpan-usaha'
+);
 
 export default function SavingsApplicationModal({
   isOpen,
   onClose,
+  onBack = null,
   initialSlug = 'sagi-simpan',
-  depositPreset = null,
 }) {
   const [selectedSlug, setSelectedSlug] = useState(initialSlug);
   const [fullName, setFullName] = useState('');
@@ -17,38 +20,30 @@ export default function SavingsApplicationModal({
   const [phone, setPhone] = useState('');
   const [businessName, setBusinessName] = useState('');
   const [initialDeposit, setInitialDeposit] = useState('100000');
-  const [tenorMonths, setTenorMonths] = useState(12);
-  const [maturityOption, setMaturityOption] = useState('aro-plus');
+  const [tenorMonths] = useState(12);
+  const [maturityOption] = useState('aro-plus');
   const [error, setError] = useState('');
   const [submittedRecord, setSubmittedRecord] = useState(null);
   const [recentHistory, setRecentHistory] = useState([]);
 
   useEffect(() => {
     if (!isOpen) return;
-    setSelectedSlug(initialSlug || 'sagi-simpan');
+    const validSlug =
+      initialSlug === 'sagi-simpan-usaha' ? 'sagi-simpan-usaha' : 'sagi-simpan';
+    setSelectedSlug(validSlug);
     setError('');
     setSubmittedRecord(null);
     setRecentHistory(getSavingsApplications());
-
-    if (depositPreset && initialSlug === 'sagi-depo') {
-      setInitialDeposit(String(depositPreset.principal || 20000000));
-      setTenorMonths(depositPreset.tenorMonths || 12);
-      setMaturityOption(depositPreset.maturityOption || 'aro-plus');
-    } else if (initialSlug === 'sagi-giro' || initialSlug === 'sagi-depo') {
-      setInitialDeposit('1000000');
-    } else {
-      setInitialDeposit('100000');
-    }
-  }, [isOpen, initialSlug, depositPreset]);
+    setInitialDeposit('100000');
+  }, [isOpen, initialSlug]);
 
   if (!isOpen) return null;
 
   const selectedProduct =
-    SAVINGS_PRODUCTS.find((p) => p.slug === selectedSlug) || SAVINGS_PRODUCTS[0];
-  const minAmount =
-    selectedSlug === 'sagi-giro' || selectedSlug === 'sagi-depo' ? 1_000_000 : 100_000;
-  const needsBusinessInfo =
-    selectedSlug === 'sagi-simpan-usaha' || selectedSlug === 'sagi-giro';
+    INTERNAL_SAVINGS_PRODUCTS.find((p) => p.slug === selectedSlug) ||
+    INTERNAL_SAVINGS_PRODUCTS[0];
+  const minAmount = 100_000;
+  const needsBusinessInfo = selectedSlug === 'sagi-simpan-usaha';
 
   function handleProductChange(nextSlug) {
     setSelectedSlug(nextSlug);
@@ -111,9 +106,21 @@ export default function SavingsApplicationModal({
         {/* Header */}
         <div className="bg-sagi-brown-950 text-white px-6 py-5 flex items-start justify-between gap-4">
           <div>
-            <span className="inline-block rounded-full bg-sagi-gold-500/20 border border-sagi-gold-400/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sagi-gold-400">
-              Pembukaan Rekening Online
-            </span>
+            <div className="flex items-center gap-2.5">
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full bg-white/10 hover:bg-white/20 px-2.5 py-0.5 text-[11px] font-semibold text-sagi-sand transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="h-3 w-3" />
+                  Pilih Produk
+                </button>
+              )}
+              <span className="inline-block rounded-full bg-sagi-gold-500/20 border border-sagi-gold-400/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sagi-gold-400">
+                Pembukaan Rekening Online
+              </span>
+            </div>
             <h2 id="savings-sim-modal-title" className="mt-1.5 text-lg sm:text-xl font-extrabold">
               Formulir Pengajuan {selectedProduct.name}
             </h2>
@@ -192,7 +199,7 @@ export default function SavingsApplicationModal({
                   onChange={(e) => handleProductChange(e.target.value)}
                   className="w-full rounded-xl border border-sagi-border bg-sagi-cream-soft px-3.5 py-2.5 text-sm font-semibold text-sagi-brown-900 focus:outline-none focus:ring-2 focus:ring-sagi-gold-500"
                 >
-                  {SAVINGS_PRODUCTS.map((item) => (
+                  {INTERNAL_SAVINGS_PRODUCTS.map((item) => (
                     <option key={item.slug} value={item.slug}>
                       {item.name} ({item.code})
                     </option>
@@ -272,43 +279,6 @@ export default function SavingsApplicationModal({
                     placeholder="Contoh: Kedai Kopi Sagi"
                     className="w-full rounded-xl border border-sagi-border bg-sagi-cream-soft px-3.5 py-2.5 text-sm text-sagi-brown-900 focus:outline-none focus:ring-2 focus:ring-sagi-gold-500"
                   />
-                </div>
-              )}
-
-              {selectedSlug === 'sagi-depo' && (
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div>
-                    <label className="block text-xs font-bold text-sagi-brown-800 mb-1.5">
-                      Tenor Penempatan
-                    </label>
-                    <select
-                      value={tenorMonths}
-                      onChange={(e) => setTenorMonths(Number(e.target.value))}
-                      className="w-full rounded-xl border border-sagi-border bg-sagi-cream-soft px-3.5 py-2.5 text-sm font-semibold text-sagi-brown-900 focus:outline-none focus:ring-2 focus:ring-sagi-gold-500"
-                    >
-                      {DEPOSIT_TENORS.map((t) => (
-                        <option key={t.months} value={t.months}>
-                          {t.label} ({t.rateText} p.a.)
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                  <div>
-                    <label className="block text-xs font-bold text-sagi-brown-800 mb-1.5">
-                      Instruksi Jatuh Tempo
-                    </label>
-                    <select
-                      value={maturityOption}
-                      onChange={(e) => setMaturityOption(e.target.value)}
-                      className="w-full rounded-xl border border-sagi-border bg-sagi-cream-soft px-3.5 py-2.5 text-sm font-semibold text-sagi-brown-900 focus:outline-none focus:ring-2 focus:ring-sagi-gold-500"
-                    >
-                      {DEPOSIT_MATURITY_OPTIONS.map((opt) => (
-                        <option key={opt.id} value={opt.id}>
-                          {opt.label}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
                 </div>
               )}
 

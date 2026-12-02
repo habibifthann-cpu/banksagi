@@ -6,6 +6,7 @@ import SavingsApplicationModal from '../components/banking/SavingsApplicationMod
 import SavingsDetailTemplate from '../components/banking/SavingsDetailTemplate';
 import SavingsProductSubNav from '../components/banking/SavingsProductSubNav';
 import PagePlaceholder from '../components/ui/PagePlaceholder';
+import { EXTERNAL_APPLICATION_FORMS } from '../data/externalLinks';
 import { getSavingsProductBySlug } from '../data/savingsProducts';
 import {
   calculateDepositSimulation,
@@ -17,7 +18,7 @@ function SagiDepoDetailView({ product }) {
   const [principalInput, setPrincipalInput] = useState(20_000_000);
   const [tenorMonths, setTenorMonths] = useState(12);
   const [maturityOption, setMaturityOption] = useState('aro-plus');
-  const [modalOpen, setModalOpen] = useState(false);
+  const externalFormUrl = EXTERNAL_APPLICATION_FORMS['sagi-depo'];
 
   const calculationResult = useMemo(
     () =>
@@ -74,14 +75,15 @@ function SagiDepoDetailView({ product }) {
               </div>
 
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => setModalOpen(true)}
+                <a
+                  href={externalFormUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-bold text-sm px-5 py-3 shadow-sagi-card transition-colors cursor-pointer"
                 >
                   Ajukan Penempatan {product.name}
                   <ArrowRight className="h-4 w-4" />
-                </button>
+                </a>
                 <a
                   href="#kalkulator-depo"
                   className="inline-flex items-center gap-2 rounded-xl bg-sagi-gold-500 hover:bg-sagi-gold-400 text-sagi-brown-950 font-bold text-sm px-5 py-3 transition-colors"
@@ -293,14 +295,15 @@ function SagiDepoDetailView({ product }) {
             formulir pengajuan online kami.
           </p>
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => setModalOpen(true)}
+            <a
+              href={externalFormUrl}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-2 rounded-xl bg-sagi-gold-500 hover:bg-sagi-gold-400 text-sagi-brown-950 font-bold text-sm px-6 py-3 transition-colors cursor-pointer"
             >
               Isi Formulir Pengajuan Deposito
               <ArrowRight className="h-4 w-4" />
-            </button>
+            </a>
             <Link
               to="/simpanan"
               className="inline-flex items-center gap-2 rounded-xl bg-white/10 hover:bg-white/20 text-white border border-white/15 font-semibold text-sm px-5 py-3 transition-colors"
@@ -311,17 +314,6 @@ function SagiDepoDetailView({ product }) {
           </div>
         </div>
       </section>
-
-      <SavingsApplicationModal
-        isOpen={modalOpen}
-        onClose={() => setModalOpen(false)}
-        initialSlug="sagi-depo"
-        depositPreset={{
-          principal: calculationResult.isValid ? calculationResult.principal : 20_000_000,
-          tenorMonths,
-          maturityOption,
-        }}
-      />
     </div>
   );
 }

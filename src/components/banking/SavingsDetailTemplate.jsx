@@ -11,6 +11,7 @@ import {
   Wifi,
 } from 'lucide-react';
 import logoSagi from '../../assets/bank-sagi-logo.png';
+import { EXTERNAL_APPLICATION_FORMS } from '../../data/externalLinks';
 import SavingsProductSubNav from './SavingsProductSubNav';
 
 function downloadProductSummary(product) {
@@ -60,6 +61,7 @@ function downloadProductSummary(product) {
 
 export default function SavingsDetailTemplate({ product, onOpenApplication }) {
   const { cardVisual } = product;
+  const externalFormUrl = EXTERNAL_APPLICATION_FORMS[product.slug];
 
   return (
     <div className="bg-sagi-cream">
@@ -106,14 +108,26 @@ export default function SavingsDetailTemplate({ product, onOpenApplication }) {
 
               {/* Action Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-1">
-                <button
-                  type="button"
-                  onClick={() => onOpenApplication(product.slug)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-bold text-sm px-5 py-3 shadow-sagi-card transition-colors cursor-pointer"
-                >
-                  Ajukan Pembukaan {product.name}
-                  <ArrowRight className="h-4 w-4" />
-                </button>
+                {externalFormUrl ? (
+                  <a
+                    href={externalFormUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-bold text-sm px-5 py-3 shadow-sagi-card transition-colors cursor-pointer"
+                  >
+                    Ajukan Pembukaan {product.name}
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => onOpenApplication(product.slug)}
+                    className="inline-flex items-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-bold text-sm px-5 py-3 shadow-sagi-card transition-colors cursor-pointer"
+                  >
+                    Ajukan Pembukaan {product.name}
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                )}
 
                 <button
                   type="button"
