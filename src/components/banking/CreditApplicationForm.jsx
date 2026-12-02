@@ -1,18 +1,9 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowRight, CheckCircle2, Info } from 'lucide-react';
-import { calculateCreditSimulation } from '../../utils/financeCalculators';
-import { formatDateTimeID, formatNumberID, formatRupiah } from '../../utils/formatters';
+import { formatDateTimeID, formatRupiah } from '../../utils/formatters';
 import { getCreditApplications, saveCreditApplication } from '../../utils/storage';
 
-export default function CreditApplicationForm({
-  product,
-  initialPrincipal = null,
-  initialTenor = null,
-  embeddedInModal = false,
-  onClose = null,
-}) {
-  const [principal, setPrincipal] = useState(initialPrincipal ?? product.defaultPlafon);
-  const [tenorMonths, setTenorMonths] = useState(initialTenor ?? product.defaultTenor);
+export default function CreditApplicationForm({ product, calculationResult }) {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
@@ -23,31 +14,11 @@ export default function CreditApplicationForm({
   const [history, setHistory] = useState([]);
 
   useEffect(() => {
-    setPrincipal(initialPrincipal ?? product.defaultPlafon);
-    setTenorMonths(initialTenor ?? product.defaultTenor);
     setPurpose(product.purposeOptions[0]);
     setError('');
     setSubmittedRecord(null);
     setHistory(getCreditApplications());
-  }, [product.slug, initialPrincipal, initialTenor]);
-
-  const calculationResult = useMemo(
-    () =>
-      calculateCreditSimulation({
-        principal,
-        tenorMonths,
-        monthlyFlatRate: product.monthlyFlatRate,
-        minPlafon: product.minPlafon,
-        maxPlafon: product.maxPlafon,
-        allowedTenors: product.tenors,
-      }),
-    [principal, tenorMonths, product]
-  );
-
-  function handlePrincipalInput(e) {
-    const digitsOnly = e.target.value.replace(/\D/g, '');
-    setPrincipal(digitsOnly === '' ? 0 : Number(digitsOnly));
-  }
+  }, [product.slug]);
 
   function handleSubmit(e) {
     e.preventDefault();
@@ -92,23 +63,15 @@ export default function CreditApplicationForm({
   }
 
   return (
-    <div
-      className={
-        embeddedInModal
-          ? 'space-y-5'
-          : 'rounded-3xl bg-white border border-sagi-border p-6 sm:p-7 shadow-sagi-card space-y-5'
-      }
-    >
-      {!embeddedInModal && (
-        <div>
-          <h3 className="text-lg sm:text-xl font-extrabold text-sagi-brown-900">
-            Formulir Pengajuan Kredit
-          </h3>
-          <p className="text-xs text-sagi-brown-600 mt-0.5">
-            Lengkapi data permohonan untuk pengajuan fasilitas kredit {product.name} BANK SAGI.
-          </p>
-        </div>
-      )}
+    <div className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-7 shadow-sagi-card space-y-5">
+      <div>
+        <h3 className="text-lg sm:text-xl font-extrabold text-sagi-brown-900">
+          Formulir Pengajuan Kredit
+        </h3>
+        <p className="text-xs text-sagi-brown-600 mt-0.5">
+          Lengkapi data permohonan untuk pengajuan fasilitas kredit {product.name} BANK SAGI.
+        </p>
+      </div>
 
       {submittedRecord ? (
         <div className="rounded-2xl bg-sagi-success-bg border border-sagi-success/25 p-5 space-y-3">

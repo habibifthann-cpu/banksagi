@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Info, ShieldCheck, Sparkles } from 'lucide-react';
 import SavingsApplicationModal from '../components/banking/SavingsApplicationModal';
+import { EXTERNAL_APPLICATION_FORMS } from '../data/externalLinks';
 import {
   SAVINGS_CATEGORIES,
   SAVINGS_COMPARISON_ROWS,
@@ -177,13 +178,15 @@ export default function SavingsCatalogPage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
 
-                {product.slug === 'sagi-depo' ? (
-                  <Link
-                    to="/simpanan/sagi-depo#kalkulator-depo"
+                {EXTERNAL_APPLICATION_FORMS[product.slug] ? (
+                  <a
+                    href={EXTERNAL_APPLICATION_FORMS[product.slug]}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center justify-center rounded-xl bg-sagi-cream-soft hover:bg-sagi-sand text-sagi-brown-900 border border-sagi-border text-xs sm:text-sm font-bold py-3 px-5 transition-colors"
                   >
-                    Kalkulator Depo
-                  </Link>
+                    {product.secondaryCtaLabel}
+                  </a>
                 ) : (
                   <button
                     type="button"

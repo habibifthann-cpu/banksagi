@@ -1,7 +1,20 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Bell, Menu, X } from 'lucide-react';
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bell,
+  Briefcase,
+  ExternalLink,
+  Menu,
+  Wallet,
+  X,
+} from 'lucide-react';
 import logoSagi from '../../assets/bank-sagi-logo.png';
+import { CREDIT_PRODUCTS } from '../../data/creditProducts';
+import { EXTERNAL_APPLICATION_FORMS } from '../../data/externalLinks';
+import { SAVINGS_PRODUCTS } from '../../data/savingsProducts';
+import CreditApplicationModal from '../banking/CreditApplicationModal';
 import SavingsApplicationModal from '../banking/SavingsApplicationModal';
 
 const NAV_ITEMS = [
@@ -14,7 +27,20 @@ const NAV_ITEMS = [
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
-  const [accountModalOpen, setAccountModalOpen] = useState(false);
+  const [selectorOpen, setSelectorOpen] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState(null); // null | 'simpanan' | 'kredit'
+  const [savingsModalSlug, setSavingsModalSlug] = useState(null);
+  const [creditModalSlug, setCreditModalSlug] = useState(null);
+
+  function openSelector() {
+    setSelectedCategory(null);
+    setSelectorOpen(true);
+  }
+
+  function closeSelector() {
+    setSelectorOpen(false);
+    setSelectedCategory(null);
+  }
 
   const navLinkClass = ({ isActive }) =>
     [
@@ -105,7 +131,7 @@ export default function Navbar() {
             {/* Primary CTA */}
             <button
               type="button"
-              onClick={() => setAccountModalOpen(true)}
+              onClick={openSelector}
               className="hidden sm:inline-flex items-center justify-center bg-sagi-gold-500 hover:bg-sagi-gold-400 text-sagi-brown-950 font-semibold text-sm px-4 py-2 rounded-lg transition-colors cursor-pointer"
             >
               Buka Rekening
@@ -145,7 +171,7 @@ export default function Navbar() {
                 type="button"
                 onClick={() => {
                   setMobileMenuOpen(false);
-                  setAccountModalOpen(true);
+                  openSelector();
                 }}
                 className="w-full bg-sagi-gold-500 hover:bg-sagi-gold-400 text-sagi-brown-950 font-semibold text-sm px-4 py-2.5 rounded-lg transition-colors cursor-pointer"
               >
@@ -156,10 +182,177 @@ export default function Navbar() {
         )}
       </header>
 
+      {/* 2-Step Category & Product Selector Modal */}
+      {selectorOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 overflow-y-auto"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="navbar-selector-title"
+        >
+          <div className="my-8 w-full max-w-lg rounded-3xl bg-white border border-sagi-border shadow-sagi-elevated overflow-hidden">
+            <div className="bg-sagi-brown-950 text-white px-6 py-5 flex items-start justify-between gap-4">
+              <div>
+                <span className="inline-block rounded-full bg-sagi-gold-500/20 border border-sagi-gold-400/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sagi-gold-400">
+                  {selectedCategory === null
+                    ? 'Langkah 1 dari 2'
+                    : 'Langkah 2 dari 2'}
+                </span>
+                <h2 id="navbar-selector-title" className="mt-1.5 text-lg sm:text-xl font-extrabold">
+                  {selectedCategory === null
+                    ? 'Pilih Kategori Produk'
+                    : selectedCategory === 'simpanan'
+                    ? 'Pilih Produk Simpanan'
+                    : 'Pilih Produk Kredit'}
+                </h2>
+              </div>
+              <button
+                type="button"
+                onClick={closeSelector}
+                aria-label="Tutup dialog"
+                className="p-1.5 rounded-lg text-sagi-brown-300 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+
+            <div className="p-6 space-y-4">
+              {selectedCategory === null ? (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategory('simpanan')}
+                    className="flex flex-col items-start text-left rounded-2xl bg-sagi-cream-soft hover:bg-sagi-sand/70 border border-sagi-border hover:border-sagi-brown-900/40 p-5 transition-colors cursor-pointer"
+                  >
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sagi-brown-900 text-sagi-gold-400 mb-3">
+                      <Wallet className="h-5 w-5" />
+                    </div>
+                    <span className="text-base font-extrabold text-sagi-brown-900">
+                      Produk Simpanan
+                    </span>
+                    <span className="mt-1 text-xs text-sagi-brown-600">
+                      SAGI Simpan, SAGI Simpan Usaha, SAGI Giro, &amp; SAGI Depo
+                    </span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategory('kredit')}
+                    className="flex flex-col items-start text-left rounded-2xl bg-sagi-cream-soft hover:bg-sagi-sand/70 border border-sagi-border hover:border-sagi-brown-900/40 p-5 transition-colors cursor-pointer"
+                  >
+                    <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sagi-brown-900 text-sagi-gold-400 mb-3">
+                      <Briefcase className="h-5 w-5" />
+                    </div>
+                    <span className="text-base font-extrabold text-sagi-brown-900">
+                      Produk Kredit
+                    </span>
+                    <span className="mt-1 text-xs text-sagi-brown-600">
+                      SAGI Personal, SAGI Modal, SAGI Multiguna, &amp; SAGI Grow
+                    </span>
+                  </button>
+                </div>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCategory(null)}
+                    className="inline-flex items-center gap-1.5 text-xs font-bold text-sagi-brown-700 hover:text-sagi-brown-900 cursor-pointer"
+                  >
+                    <ArrowLeft className="h-3.5 w-3.5" />
+                    Kembali ke Kategori
+                  </button>
+
+                  <div className="space-y-2.5">
+                    {selectedCategory === 'simpanan' &&
+                      SAVINGS_PRODUCTS.map((product) => {
+                        const externalUrl = EXTERNAL_APPLICATION_FORMS[product.slug];
+                        if (externalUrl) {
+                          return (
+                            <a
+                              key={product.slug}
+                              href={externalUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={closeSelector}
+                              className="flex items-center justify-between gap-3 rounded-2xl bg-sagi-cream-soft hover:bg-sagi-sand/70 border border-sagi-border px-4 py-3.5 transition-colors"
+                            >
+                              <div>
+                                <p className="text-sm font-extrabold text-sagi-brown-900">
+                                  {product.name}
+                                </p>
+                                <p className="text-xs text-sagi-brown-600">
+                                  Pengajuan melalui Google Form resmi
+                                </p>
+                              </div>
+                              <ExternalLink className="h-4 w-4 shrink-0 text-sagi-gold-600" />
+                            </a>
+                          );
+                        }
+
+                        return (
+                          <button
+                            key={product.slug}
+                            type="button"
+                            onClick={() => {
+                              closeSelector();
+                              setSavingsModalSlug(product.slug);
+                            }}
+                            className="w-full flex items-center justify-between gap-3 rounded-2xl bg-sagi-cream-soft hover:bg-sagi-sand/70 border border-sagi-border px-4 py-3.5 text-left transition-colors cursor-pointer"
+                          >
+                            <div>
+                              <p className="text-sm font-extrabold text-sagi-brown-900">
+                                {product.name}
+                              </p>
+                              <p className="text-xs text-sagi-brown-600">
+                                Formulir pembukaan rekening online
+                              </p>
+                            </div>
+                            <ArrowRight className="h-4 w-4 shrink-0 text-sagi-brown-700" />
+                          </button>
+                        );
+                      })}
+
+                    {selectedCategory === 'kredit' &&
+                      CREDIT_PRODUCTS.map((product) => (
+                        <button
+                          key={product.slug}
+                          type="button"
+                          onClick={() => {
+                            closeSelector();
+                            setCreditModalSlug(product.slug);
+                          }}
+                          className="w-full flex items-center justify-between gap-3 rounded-2xl bg-sagi-cream-soft hover:bg-sagi-sand/70 border border-sagi-border px-4 py-3.5 text-left transition-colors cursor-pointer"
+                        >
+                          <div>
+                            <p className="text-sm font-extrabold text-sagi-brown-900">
+                              {product.name}
+                            </p>
+                            <p className="text-xs text-sagi-brown-600">
+                              {product.heroMetrics[0].value} • {product.rateLabel}
+                            </p>
+                          </div>
+                          <ArrowRight className="h-4 w-4 shrink-0 text-sagi-brown-700" />
+                        </button>
+                      ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Shared Internal Modals */}
       <SavingsApplicationModal
-        isOpen={accountModalOpen}
-        onClose={() => setAccountModalOpen(false)}
-        initialSlug="sagi-simpan"
+        isOpen={Boolean(savingsModalSlug)}
+        onClose={() => setSavingsModalSlug(null)}
+        initialSlug={savingsModalSlug || 'sagi-simpan'}
+      />
+
+      <CreditApplicationModal
+        isOpen={Boolean(creditModalSlug)}
+        onClose={() => setCreditModalSlug(null)}
+        productSlug={creditModalSlug || 'sagi-personal'}
       />
     </>
   );

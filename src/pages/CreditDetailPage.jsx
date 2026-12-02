@@ -1,12 +1,13 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowLeft, CheckCircle2, Quote, ShieldCheck } from 'lucide-react';
-import CreditApplicationForm from '../components/banking/CreditApplicationForm';
+import { ArrowLeft, ArrowRight, CheckCircle2, Quote, ShieldCheck } from 'lucide-react';
+import CreditApplicationModal from '../components/banking/CreditApplicationModal';
 import CreditCalculator from '../components/banking/CreditCalculator';
 import CreditProductSubNav from '../components/banking/CreditProductSubNav';
 import PagePlaceholder from '../components/ui/PagePlaceholder';
 import { getCreditProductBySlug } from '../data/creditProducts';
 import { calculateCreditSimulation } from '../utils/financeCalculators';
+import { formatRupiah } from '../utils/formatters';
 
 export default function CreditDetailPage() {
   const { slug } = useParams();
@@ -14,11 +15,13 @@ export default function CreditDetailPage() {
 
   const [principalInput, setPrincipalInput] = useState(product?.defaultPlafon ?? 15_000_000);
   const [tenorMonths, setTenorMonths] = useState(product?.defaultTenor ?? 12);
+  const [modalOpen, setModalOpen] = useState(false);
 
   useEffect(() => {
     if (!product) return;
     setPrincipalInput(product.defaultPlafon);
     setTenorMonths(product.defaultTenor);
+    setModalOpen(false);
   }, [product]);
 
   const calculationResult = useMemo(() => {
@@ -243,7 +246,7 @@ export default function CreditDetailPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
-          <div className="lg:col-span-6">
+          <div className="lg:col-span-7">
             <CreditCalculator
               product={product}
               principalInput={principalInput}
@@ -253,11 +256,65 @@ export default function CreditDetailPage() {
               result={calculationResult}
             />
           </div>
-          <div className="lg:col-span-6">
-            <CreditApplicationForm product={product} calculationResult={calculationResult} />
+          <div className="lg:col-span-5 rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card space-y-5">
+            <div>
+              <span className="inline-block rounded-full bg-sagi-gold-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-sagi-gold-600">
+                Pengajuan Kredit
+              </span>
+              <h3 className="mt-2 text-xl font-extrabold text-sagi-brown-900">
+                Ajukan {product.name}
+              </h3>
+              <p className="mt-1 text-xs sm:text-sm text-sagi-brown-600 leading-relaxed">
+                Lanjutkan pengajuan kredit {product.name} dengan parameter plafon dan tenor yang
+                telah Anda hitung pada kalkulator.
+              </p>
+            </div>
+
+            <dl className="divide-y divide-sagi-border rounded-2xl bg-sagi-cream-soft border border-sagi-border px-4 text-xs sm:text-sm">
+              <div className="py-3 flex items-center justify-between gap-3">
+                <dt className="text-sagi-brown-600">Produk Dipilih</dt>
+                <dd className="font-bold text-sagi-brown-900">{product.name}</dd>
+              </div>
+              <div className="py-3 flex items-center justify-between gap-3">
+                <dt className="text-sagi-brown-600">Plafon Pinjaman</dt>
+                <dd className="font-bold text-sagi-brown-900 tabular-nums">
+                  {calculationResult.isValid ? formatRupiah(calculationResult.principal) : '—'}
+                </dd>
+              </div>
+              <div className="py-3 flex items-center justify-between gap-3">
+                <dt className="text-sagi-brown-600">Tenor &amp; Bunga Flat</dt>
+                <dd className="font-bold text-sagi-brown-900 tabular-nums">
+                  {calculationResult.tenorMonths} Bulan ({product.rateLabel})
+                </dd>
+              </div>
+              <div className="py-3 flex items-center justify-between gap-3">
+                <dt className="text-sagi-brown-600">Estimasi Cicilan / Bln</dt>
+                <dd className="font-extrabold text-sagi-gold-600 tabular-nums">
+                  {calculationResult.isValid
+                    ? formatRupiah(calculationResult.monthlyInstallment)
+                    : '—'}
+                </dd>
+              </div>
+            </dl>
+
+            <button
+              type="button"
+              onClick={() => setModalOpen(true)}
+              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-bold text-sm py-3.5 px-5 transition-colors cursor-pointer shadow-sagi-card"
+            >
+              Ajukan {product.name}
+              <ArrowRight className="h-4 w-4" />
+            </button>
           </div>
         </div>
       </section>
+
+      <CreditApplicationModal
+        isOpen={modalOpen}
+        onClose={() => setModalOpen(false)}
+        productSlug={product.slug}
+        calculationResult={calculationResult}
+      />
     </div>
   );
 }

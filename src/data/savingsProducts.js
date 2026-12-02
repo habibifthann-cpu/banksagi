@@ -344,7 +344,7 @@ export const SAVINGS_PRODUCTS = [
       'Dilengkapi kalkulator imbal hasil & ringkasan e-Bilyet digital',
     ],
     primaryCtaLabel: 'Detail Deposito',
-    secondaryCtaLabel: 'Kalkulator Depo',
+    secondaryCtaLabel: 'Ajukan SAGI Depo',
     heroMetrics: [
       { label: 'MIN. PENEMPATAN', value: 'Rp1.000.000', note: 'Kelipatan fleksibel' },
       { label: 'SUKU BUNGA', value: '3,00% – 3,75%', note: 'p.a. bertingkat tenor' },
