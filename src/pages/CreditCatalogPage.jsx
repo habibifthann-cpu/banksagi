@@ -18,7 +18,7 @@ export default function CreditCatalogPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 text-center">
           <div className="inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800">
             <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
-            Solusi Pembiayaan Konsumtif &amp; Produktif UMKM • Grow Together with SAGI
+            Katalog Produk Kredit
           </div>
 
           <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-sagi-brown-900 tracking-tight max-w-3xl mx-auto leading-[1.12]">
