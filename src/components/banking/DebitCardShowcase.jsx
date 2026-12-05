@@ -5,25 +5,14 @@ import logoSagi from '../../assets/bank-sagi-logo.png';
 import { formatRupiah } from '../../utils/formatters';
 import AnimatedNumber from '../ui/AnimatedNumber';
 import TiltCard from '../ui/TiltCard';
-import { useToast } from '../ui/ToastProvider';
 
 export default function DebitCardShowcase() {
   const [hideBalance, setHideBalance] = useState(false);
   const [isFlipped, setIsFlipped] = useState(false);
   const [showCvv, setShowCvv] = useState(false);
-  const { showToast } = useToast();
 
   function handleFlipCard() {
-    setIsFlipped((prev) => {
-      const next = !prev;
-      showToast(
-        next
-          ? 'Menampilkan sisi belakang Kartu Debit GPN BANK SAGI.'
-          : 'Menampilkan sisi depan Kartu Debit GPN BANK SAGI.',
-        'info'
-      );
-      return next;
-    });
+    setIsFlipped((prev) => !prev);
   }
 
   return (
@@ -71,7 +60,7 @@ export default function DebitCardShowcase() {
             ].join(' ')}
           >
             {/* Front Face */}
-            <div className="sagi-backface-hidden sagi-shine-hover rounded-2xl bg-gradient-to-br from-[#3C2211] via-[#261409] to-[#170B04] text-white p-5 sm:p-6 pb-7 sm:pb-8 shadow-2xl border border-sagi-gold-400/25">
+            <div className="sagi-backface-hidden rounded-2xl bg-gradient-to-br from-[#3C2211] via-[#261409] to-[#170B04] text-white p-5 sm:p-6 pb-7 sm:pb-8 shadow-2xl border border-sagi-gold-400/25">
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <img src={logoSagi} alt="Logo BANK SAGI" className="h-7 w-7 object-contain" />
@@ -158,7 +147,7 @@ export default function DebitCardShowcase() {
         </TiltCard>
 
         {/* Floating Saldo Rekening Summary Card */}
-        <div className="animate-sagi-float relative z-20 mt-4 sm:-mt-3 mr-auto w-full max-w-[350px] rounded-2xl bg-white/95 backdrop-blur-md border border-sagi-border p-4 sm:p-5 shadow-sagi-elevated hover:border-sagi-gold-500/40 transition-colors">
+        <div className="relative z-20 mt-4 sm:-mt-3 mr-auto w-full max-w-[350px] rounded-2xl bg-white/95 backdrop-blur-md border border-sagi-border p-4 sm:p-5 shadow-sagi-elevated hover:border-sagi-gold-500/40 transition-all duration-300">
           <div className="flex items-center justify-between gap-2">
             <div className="flex items-center gap-1.5">
               <span className="text-[10px] font-bold uppercase tracking-wider text-sagi-brown-600">

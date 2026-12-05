@@ -31,7 +31,17 @@ export default function Navbar() {
   const [selectedCategory, setSelectedCategory] = useState(null); // null | 'simpanan' | 'kredit'
   const [savingsModalSlug, setSavingsModalSlug] = useState(null);
   const [creditModalSlug, setCreditModalSlug] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
   const notifContainerRef = useRef(null);
+
+  useEffect(() => {
+    function onScroll() {
+      setScrolled((window.scrollY || 0) > 12);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     function handleKeyDown(e) {
@@ -70,10 +80,10 @@ export default function Navbar() {
 
   const navLinkClass = ({ isActive }) =>
     [
-      'relative text-sm font-medium transition-colors duration-150 py-2 md:py-6 border-b-2',
+      'relative text-sm font-medium transition-colors duration-200 py-2 md:py-6 border-b-2',
       isActive
         ? 'text-sagi-gold-400 border-sagi-gold-400 font-semibold'
-        : 'text-sagi-sand-dark/85 border-transparent hover:text-white',
+        : 'text-sagi-sand-dark/85 border-transparent hover:text-white hover:border-sagi-gold-400/35',
     ].join(' ');
 
   const mobileNavLinkClass = ({ isActive }) =>
@@ -86,7 +96,14 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 bg-sagi-brown-950 text-white border-b border-white/10">
+      <header
+        className={[
+          'sticky top-0 z-40 text-white border-b transition-all duration-300',
+          scrolled
+            ? 'bg-sagi-brown-950/92 backdrop-blur-md border-white/15 shadow-lg'
+            : 'bg-sagi-brown-950 border-white/10',
+        ].join(' ')}
+      >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 md:h-[72px] flex items-center justify-between gap-4">
           {/* Brand Logo */}
           <Link

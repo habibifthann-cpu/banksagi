@@ -62,7 +62,7 @@ export default function CreditDetailPage() {
               {product.heroBadge}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-sagi-cream-soft border border-sagi-border px-3 py-1 text-[11px] font-bold text-sagi-brown-800">
-              <span className="h-2 w-2 rounded-full bg-sagi-gold-500 animate-sagi-pulse-soft" />
+              <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
               Fasilitas Tersedia
             </span>
           </div>

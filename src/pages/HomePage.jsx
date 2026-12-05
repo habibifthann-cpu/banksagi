@@ -42,25 +42,37 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy & CTAs */}
-            <div className="lg:col-span-6 space-y-6 animate-sagi-fade-up">
-              <div className="inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800">
-                <span className="h-2 w-2 rounded-full bg-sagi-gold-500 animate-sagi-pulse-soft" />
+            <div className="lg:col-span-6 space-y-6">
+              <div
+                style={{ animationDelay: '0ms' }}
+                className="animate-sagi-fade-up inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800"
+              >
+                <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
                 Digital-First, Human-Supported
               </div>
 
-              <h1 className="text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-sagi-brown-900 leading-[1.08]">
+              <h1
+                style={{ animationDelay: '70ms' }}
+                className="animate-sagi-fade-up text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-sagi-brown-900 leading-[1.08]"
+              >
                 Sahabat untuk
                 <br />
                 Setiap Langkah.
               </h1>
 
-              <p className="text-base sm:text-lg text-sagi-brown-600 leading-relaxed max-w-xl">
+              <p
+                style={{ animationDelay: '130ms' }}
+                className="animate-sagi-fade-up text-base sm:text-lg text-sagi-brown-600 leading-relaxed max-w-xl"
+              >
                 Sahabat Sinergi yang menemani langkah finansial Anda dari skala kecil hingga
                 berkembang serta membantu mengatur keuangan harian dan memisahkan dana pribadi serta
                 usaha secara transparan.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3.5 pt-1">
+              <div
+                style={{ animationDelay: '180ms' }}
+                className="animate-sagi-fade-up flex flex-wrap items-center gap-3.5 pt-1"
+              >
                 <Link
                   to="/simpanan"
                   className="sagi-btn-press inline-flex items-center justify-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-semibold text-sm sm:text-base px-6 py-3.5 shadow-sagi-card hover:shadow-sagi-elevated"
@@ -86,7 +98,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Visual Showcase */}
-            <div className="lg:col-span-6">
+            <div style={{ animationDelay: '120ms' }} className="lg:col-span-6 animate-sagi-fade-up">
               <DebitCardShowcase />
             </div>
           </div>

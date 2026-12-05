@@ -48,7 +48,7 @@ function SagiDepoDetailView({ product }) {
             {/* Left Content */}
             <div className="lg:col-span-7 space-y-5 animate-sagi-fade-up">
               <div className="inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800">
-                <span className="h-2 w-2 rounded-full bg-sagi-gold-500 animate-sagi-pulse-soft" />
+                <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
                 {product.categoryBadge}
               </div>
 

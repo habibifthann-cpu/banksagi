@@ -19,7 +19,7 @@ export default function CreditCatalogPage() {
       <section className="border-b border-sagi-border bg-gradient-to-b from-sagi-cream-soft to-sagi-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 text-center animate-sagi-fade-up">
           <div className="inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800">
-            <span className="h-2 w-2 rounded-full bg-sagi-gold-500 animate-sagi-pulse-soft" />
+            <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
             Katalog Produk Kredit
           </div>
 
@@ -73,12 +73,13 @@ export default function CreditCatalogPage() {
 
       {/* 2. Credit Product Cards (2x2 Grid matching Produk Kredit.png) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div key={activeCategory} className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-sagi-fade-up">
-          {filteredProducts.map((product) => (
+        <div key={activeCategory} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {filteredProducts.map((product, index) => (
             <article
               key={product.slug}
+              style={{ animationDelay: `${index * 65}ms` }}
               className={[
-                'sagi-card-interactive flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-8 shadow-sagi-card',
+                'animate-sagi-fade-up sagi-card-interactive flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-8 shadow-sagi-card',
                 product.isFeatured
                   ? 'border-2 border-sagi-gold-500'
                   : 'border border-sagi-border hover:border-sagi-brown-900/35',

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   ArrowLeftRight,
   Bell,
+  ChevronRight,
   Eye,
   EyeOff,
   FileText,
@@ -67,14 +68,10 @@ export default function DigitalServicesPage() {
   const remainingQuota = Math.max(0, activeAccount.biFastLimit - activeAccount.biFastUsed);
 
   function handleAccountSwitch(accountId) {
-    const nextAcc = digitalState.accounts.find((acc) => acc.id === accountId);
     setDigitalState((prev) => ({
       ...prev,
       activeAccountId: accountId,
     }));
-    if (nextAcc) {
-      showToast(`Beralih ke rekening ${nextAcc.productName} (${nextAcc.accountNumber}).`, 'info');
-    }
   }
 
   function handleExecuteTransaction(payload) {
@@ -289,44 +286,56 @@ export default function DigitalServicesPage() {
               </p>
 
               <div className="space-y-2">
-                <button
-                  type="button"
-                  onClick={() =>
-                    setHelpTopic(
-                      helpTopic === 'kas'
-                        ? null
-                        : 'kas'
-                    )
-                  }
-                  className="w-full flex items-center justify-between rounded-xl bg-sagi-cream-soft border border-sagi-border px-3.5 py-2.5 text-xs font-semibold text-sagi-brown-900 hover:bg-sagi-sand/60 cursor-pointer text-left"
-                >
-                  <span>Cara memisahkan kas usaha &amp; pribadi</span>
-                  <span>&rarr;</span>
-                </button>
-                {helpTopic === 'kas' && (
-                  <p className="animate-sagi-fade-up rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
-                    Gunakan pilihan kategori <strong>Operasional Usaha</strong> atau{' '}
-                    <strong>Pribadi</strong> pada setiap transaksi agar mutasi tercatat terpisah di
-                    tabel riwayat.
-                  </p>
-                )}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={helpTopic === 'kas'}
+                    onClick={() => setHelpTopic(helpTopic === 'kas' ? null : 'kas')}
+                    className="w-full flex items-center justify-between rounded-xl bg-sagi-cream-soft border border-sagi-border px-3.5 py-2.5 text-xs font-semibold text-sagi-brown-900 hover:bg-sagi-sand/60 transition-colors cursor-pointer text-left"
+                  >
+                    <span>Cara memisahkan kas usaha &amp; pribadi</span>
+                    <ChevronRight
+                      className={[
+                        'h-4 w-4 shrink-0 text-sagi-brown-600 transition-transform duration-200',
+                        helpTopic === 'kas' ? 'rotate-90 text-sagi-gold-600' : '',
+                      ].join(' ')}
+                    />
+                  </button>
+                  <div className="sagi-accordion-content" data-open={helpTopic === 'kas'}>
+                    <div className="sagi-accordion-inner">
+                      <p className="mt-2 rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
+                        Gunakan pilihan kategori <strong>Operasional Usaha</strong> atau{' '}
+                        <strong>Pribadi</strong> pada setiap transaksi agar mutasi tercatat terpisah di
+                        tabel riwayat.
+                      </p>
+                    </div>
+                  </div>
+                </div>
 
-                <button
-                  type="button"
-                  onClick={() =>
-                    setHelpTopic(helpTopic === 'bifast' ? null : 'bifast')
-                  }
-                  className="w-full flex items-center justify-between rounded-xl bg-sagi-cream-soft border border-sagi-border px-3.5 py-2.5 text-xs font-semibold text-sagi-brown-900 hover:bg-sagi-sand/60 cursor-pointer text-left"
-                >
-                  <span>Panduan kuota gratis BI-FAST</span>
-                  <span>&rarr;</span>
-                </button>
-                {helpTopic === 'bifast' && (
-                  <p className="animate-sagi-fade-up rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
-                    SAGI Simpan Usaha mendapat 20× kuota gratis BI-FAST per bulan, sedangkan SAGI
-                    Simpan mendapat 10× kuota gratis per bulan.
-                  </p>
-                )}
+                <div>
+                  <button
+                    type="button"
+                    aria-expanded={helpTopic === 'bifast'}
+                    onClick={() => setHelpTopic(helpTopic === 'bifast' ? null : 'bifast')}
+                    className="w-full flex items-center justify-between rounded-xl bg-sagi-cream-soft border border-sagi-border px-3.5 py-2.5 text-xs font-semibold text-sagi-brown-900 hover:bg-sagi-sand/60 transition-colors cursor-pointer text-left"
+                  >
+                    <span>Panduan kuota gratis BI-FAST</span>
+                    <ChevronRight
+                      className={[
+                        'h-4 w-4 shrink-0 text-sagi-brown-600 transition-transform duration-200',
+                        helpTopic === 'bifast' ? 'rotate-90 text-sagi-gold-600' : '',
+                      ].join(' ')}
+                    />
+                  </button>
+                  <div className="sagi-accordion-content" data-open={helpTopic === 'bifast'}>
+                    <div className="sagi-accordion-inner">
+                      <p className="mt-2 rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
+                        SAGI Simpan Usaha mendapat 20× kuota gratis BI-FAST per bulan, sedangkan SAGI
+                        Simpan mendapat 10× kuota gratis per bulan.
+                      </p>
+                    </div>
+                  </div>
+                </div>
               </div>
 
               <button
