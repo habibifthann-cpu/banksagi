@@ -242,6 +242,20 @@ export default function DepositCalculator({
             </p>
           </div>
 
+          {/* Live Principal vs Net Interest Ratio Bar */}
+          {result.isValid && result.totalAtMaturity > 0 && (
+            <div className="h-2 w-full overflow-hidden rounded-full bg-white/10 flex">
+              <div
+                style={{ width: `${(result.principal / result.totalAtMaturity) * 100}%` }}
+                className="h-full bg-sagi-sand transition-all duration-500 ease-out"
+              />
+              <div
+                style={{ width: `${(result.netInterest / result.totalAtMaturity) * 100}%` }}
+                className="h-full bg-sagi-gold-400 transition-all duration-500 ease-out"
+              />
+            </div>
+          )}
+
           <dl className="space-y-2 border-t border-white/15 pt-4 text-xs sm:text-sm">
             <div className="flex items-center justify-between gap-3">
               <dt className="text-sagi-brown-300">Nominal Penempatan Awal:</dt>
@@ -359,13 +373,15 @@ export default function DepositCalculator({
             {DEPOSIT_MATURITY_OPTIONS.map((opt, idx) => {
               const active = maturityOption === opt.id;
               return (
-                <div
+                <button
                   key={opt.id}
+                  type="button"
+                  onClick={() => onMaturityOptionChange(opt.id)}
                   className={[
-                    'rounded-2xl p-4 border transition-colors',
+                    'sagi-btn-press w-full text-left rounded-2xl p-4 border transition-all cursor-pointer',
                     active
-                      ? 'bg-sagi-gold-100/50 border-sagi-gold-500'
-                      : 'bg-sagi-cream-soft border-sagi-border',
+                      ? 'bg-sagi-gold-100/50 border-sagi-gold-500 shadow-sm'
+                      : 'bg-sagi-cream-soft border-sagi-border hover:border-sagi-brown-900/35',
                   ].join(' ')}
                 >
                   <div className="flex items-center gap-2.5">
@@ -379,7 +395,7 @@ export default function DepositCalculator({
                   <p className="mt-1.5 pl-8 text-xs text-sagi-brown-600 leading-relaxed">
                     {opt.description}
                   </p>
-                </div>
+                </button>
               );
             })}
           </div>

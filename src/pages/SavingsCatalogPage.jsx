@@ -13,6 +13,7 @@ import {
 export default function SavingsCatalogPage() {
   const [activeCategory, setActiveCategory] = useState('all');
   const [modalSlug, setModalSlug] = useState(null);
+  const [hoveredCol, setHoveredCol] = useState(null);
 
   const filteredProducts =
     activeCategory === 'all'
@@ -226,7 +227,15 @@ export default function SavingsCatalogPage() {
                 <tr className="bg-sagi-brown-900 text-white text-xs sm:text-sm">
                   <th className="py-4 px-5 font-bold">Parameter / Fitur</th>
                   {SAVINGS_PRODUCTS.map((p) => (
-                    <th key={p.slug} className="py-4 px-5 font-bold">
+                    <th
+                      key={p.slug}
+                      onMouseEnter={() => setHoveredCol(p.slug)}
+                      onMouseLeave={() => setHoveredCol(null)}
+                      className={[
+                        'py-4 px-5 font-bold transition-colors',
+                        hoveredCol === p.slug ? 'bg-sagi-brown-800' : '',
+                      ].join(' ')}
+                    >
                       {p.isFeatured && (
                         <span className="block w-fit mb-1 rounded bg-sagi-gold-500 px-2 py-0.5 text-[9px] font-extrabold uppercase text-sagi-brown-950">
                           Unggulan UMKM
@@ -242,7 +251,15 @@ export default function SavingsCatalogPage() {
                   <tr key={row.parameter} className="hover:bg-sagi-cream-soft/70 transition-colors">
                     <td className="py-3.5 px-5 font-bold text-sagi-gold-600">{row.parameter}</td>
                     {SAVINGS_PRODUCTS.map((p) => (
-                      <td key={p.slug} className="py-3.5 px-5 text-sagi-brown-800 font-medium">
+                      <td
+                        key={p.slug}
+                        onMouseEnter={() => setHoveredCol(p.slug)}
+                        onMouseLeave={() => setHoveredCol(null)}
+                        className={[
+                          'py-3.5 px-5 text-sagi-brown-800 font-medium transition-colors',
+                          hoveredCol === p.slug ? 'bg-sagi-gold-100/45' : '',
+                        ].join(' ')}
+                      >
                         {row.values[p.slug]}
                       </td>
                     ))}
@@ -251,7 +268,15 @@ export default function SavingsCatalogPage() {
                 <tr className="bg-sagi-cream-soft">
                   <td className="py-4 px-5 font-bold text-sagi-brown-900">Aksi Produk</td>
                   {SAVINGS_PRODUCTS.map((p) => (
-                    <td key={p.slug} className="py-4 px-5">
+                    <td
+                      key={p.slug}
+                      onMouseEnter={() => setHoveredCol(p.slug)}
+                      onMouseLeave={() => setHoveredCol(null)}
+                      className={[
+                        'py-4 px-5 transition-colors',
+                        hoveredCol === p.slug ? 'bg-sagi-gold-100/45' : '',
+                      ].join(' ')}
+                    >
                       <Link
                         to={`/simpanan/${p.slug}`}
                         className={[

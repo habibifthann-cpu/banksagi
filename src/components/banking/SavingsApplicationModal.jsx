@@ -5,6 +5,7 @@ import { SAVINGS_PRODUCTS } from '../../data/savingsProducts';
 import { DEPOSIT_MATURITY_OPTIONS, DEPOSIT_TENORS } from '../../utils/financeCalculators';
 import { formatDateTimeID, formatRupiah } from '../../utils/formatters';
 import { getSavingsApplications, saveSavingsApplication } from '../../utils/storage';
+import { useToast } from '../ui/ToastProvider';
 
 export default function SavingsApplicationModal({
   isOpen,
@@ -23,6 +24,16 @@ export default function SavingsApplicationModal({
   const [error, setError] = useState('');
   const [submittedRecord, setSubmittedRecord] = useState(null);
   const [recentHistory, setRecentHistory] = useState([]);
+  const { showToast } = useToast();
+
+  useEffect(() => {
+    if (!isOpen) return;
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') onClose();
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -99,16 +110,20 @@ export default function SavingsApplicationModal({
     setSubmittedRecord(saved);
     setRecentHistory(getSavingsApplications());
     setError('');
+    showToast(`Pengajuan ${selectedProduct.name} (${saved.id}) berhasil dikirim.`);
   }
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 overflow-y-auto"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="animate-sagi-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-[2px] p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="savings-sim-modal-title"
     >
-      <div className="my-8 w-full max-w-xl rounded-3xl bg-white border border-sagi-border shadow-sagi-elevated overflow-hidden">
+      <div className="animate-sagi-scale-in my-8 w-full max-w-xl rounded-3xl bg-white border border-sagi-border shadow-sagi-elevated overflow-hidden">
         {/* Header */}
         <div className="bg-sagi-brown-950 text-white px-6 py-5 flex items-start justify-between gap-4">
           <div>

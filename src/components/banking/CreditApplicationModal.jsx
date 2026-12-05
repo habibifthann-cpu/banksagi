@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { X } from 'lucide-react';
 import { getCreditProductBySlug } from '../../data/creditProducts';
 import { calculateCreditSimulation } from '../../utils/financeCalculators';
@@ -24,16 +24,28 @@ export default function CreditApplicationModal({
     });
   }, [calculationResult, product]);
 
+  useEffect(() => {
+    if (!isOpen) return;
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') onClose();
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 overflow-y-auto"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="animate-sagi-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-[2px] p-4 overflow-y-auto"
       role="dialog"
       aria-modal="true"
       aria-labelledby="credit-modal-title"
     >
-      <div className="my-8 w-full max-w-xl rounded-3xl bg-white border border-sagi-border shadow-sagi-elevated overflow-hidden">
+      <div className="animate-sagi-scale-in my-8 w-full max-w-xl rounded-3xl bg-white border border-sagi-border shadow-sagi-elevated overflow-hidden">
         <div className="bg-sagi-brown-950 text-white px-6 py-4 flex items-center justify-between gap-4">
           <div>
             <span className="inline-block rounded-full bg-sagi-gold-500/20 border border-sagi-gold-400/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sagi-gold-400">

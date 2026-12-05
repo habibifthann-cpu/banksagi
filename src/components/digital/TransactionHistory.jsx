@@ -1,6 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowDownLeft, ArrowUpRight, Download, Eye, X } from 'lucide-react';
 import { formatRupiah } from '../../utils/formatters';
+import { useToast } from '../ui/ToastProvider';
 
 const FILTER_TABS = [
   { id: 'all', label: 'Semua' },
@@ -46,6 +47,16 @@ function downloadCsvStatement(transactions, account) {
 export default function TransactionHistory({ transactions, activeAccount }) {
   const [filter, setFilter] = useState('all');
   const [selectedTrx, setSelectedTrx] = useState(null);
+  const { showToast } = useToast();
+
+  useEffect(() => {
+    if (!selectedTrx) return;
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') setSelectedTrx(null);
+    }
+    document.addEventListener('keydown', handleKeyDown);
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [selectedTrx]);
 
   const accountTransactions = transactions.filter((t) => t.accountId === activeAccount.id);
   const filteredTransactions =
@@ -68,8 +79,11 @@ export default function TransactionHistory({ transactions, activeAccount }) {
 
           <button
             type="button"
-            onClick={() => downloadCsvStatement(accountTransactions, activeAccount)}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-sagi-cream-soft hover:bg-sagi-sand text-sagi-brown-900 border border-sagi-border font-semibold text-xs sm:text-sm px-4 py-2.5 transition-colors cursor-pointer self-start sm:self-auto"
+            onClick={() => {
+              downloadCsvStatement(accountTransactions, activeAccount);
+              showToast(`E-Statement ${activeAccount.productName} (.csv) berhasil diunduh.`);
+            }}
+            className="sagi-btn-press inline-flex items-center justify-center gap-2 rounded-xl bg-sagi-cream-soft hover:bg-sagi-sand text-sagi-brown-900 border border-sagi-border font-semibold text-xs sm:text-sm px-4 py-2.5 cursor-pointer self-start sm:self-auto"
           >
             <Download className="h-4 w-4 text-sagi-gold-600" />
             Unduh E-Statement (.csv)
@@ -86,9 +100,9 @@ export default function TransactionHistory({ transactions, activeAccount }) {
                 type="button"
                 onClick={() => setFilter(tab.id)}
                 className={[
-                  'rounded-full px-4 py-1.5 text-xs font-bold transition-colors cursor-pointer',
+                  'sagi-btn-press rounded-full px-4 py-1.5 text-xs font-bold cursor-pointer',
                   active
-                    ? 'bg-sagi-brown-900 text-white'
+                    ? 'bg-sagi-brown-900 text-white shadow-sm'
                     : 'bg-sagi-cream-soft text-sagi-brown-700 border border-sagi-border hover:bg-sagi-sand',
                 ].join(' ')}
               >
@@ -111,7 +125,7 @@ export default function TransactionHistory({ transactions, activeAccount }) {
                 <th className="py-3 pl-4 text-right">Detail</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-sagi-border text-xs sm:text-sm">
+            <tbody key={filter} className="animate-sagi-fade-up divide-y divide-sagi-border text-xs sm:text-sm">
               {filteredTransactions.length === 0 ? (
                 <tr>
                   <td colSpan={6} className="py-8 text-center text-sagi-brown-500">
@@ -125,7 +139,8 @@ export default function TransactionHistory({ transactions, activeAccount }) {
                   return (
                     <tr
                       key={trx.id}
-                      className="hover:bg-sagi-cream-soft/70 transition-colors"
+                      onClick={() => setSelectedTrx(trx)}
+                      className="hover:bg-sagi-gold-100/25 transition-colors cursor-pointer"
                     >
                       <td className="py-3.5 pr-4 text-sagi-brown-600 whitespace-nowrap">
                         {trx.dateLabel}
@@ -157,8 +172,11 @@ export default function TransactionHistory({ transactions, activeAccount }) {
                       <td className="py-3.5 pl-4 text-right">
                         <button
                           type="button"
-                          onClick={() => setSelectedTrx(trx)}
-                          className="inline-flex items-center gap-1 rounded-lg bg-sagi-cream-soft hover:bg-sagi-sand border border-sagi-border px-2.5 py-1 text-xs font-semibold text-sagi-brown-800 cursor-pointer"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            setSelectedTrx(trx);
+                          }}
+                          className="sagi-btn-press inline-flex items-center gap-1 rounded-lg bg-sagi-cream-soft hover:bg-sagi-sand border border-sagi-border px-2.5 py-1 text-xs font-semibold text-sagi-brown-800 cursor-pointer"
                         >
                           <Eye className="h-3.5 w-3.5" />
                           Detail
@@ -183,11 +201,14 @@ export default function TransactionHistory({ transactions, activeAccount }) {
       {/* Transaction Detail Modal */}
       {selectedTrx && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setSelectedTrx(null);
+          }}
+          className="animate-sagi-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-[2px] p-4"
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-md rounded-3xl bg-white border border-sagi-border p-6 shadow-sagi-elevated space-y-4">
+          <div className="animate-sagi-scale-in w-full max-w-md rounded-3xl bg-white border border-sagi-border p-6 shadow-sagi-elevated space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <span className="text-[10px] font-bold uppercase tracking-wider text-sagi-gold-600">

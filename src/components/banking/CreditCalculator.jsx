@@ -177,6 +177,22 @@ export default function CreditCalculator({
           <span className="text-xs text-sagi-brown-300">/ bulan</span>
         </div>
 
+        {/* Live Principal vs Interest Ratio Bar */}
+        {result.isValid && result.totalPayment > 0 && (
+          <div className="space-y-1.5">
+            <div className="h-2 w-full overflow-hidden rounded-full bg-white/10 flex">
+              <div
+                style={{ width: `${(result.principal / result.totalPayment) * 100}%` }}
+                className="h-full bg-sagi-sand transition-all duration-500 ease-out"
+              />
+              <div
+                style={{ width: `${(result.totalInterest / result.totalPayment) * 100}%` }}
+                className="h-full bg-sagi-gold-400 transition-all duration-500 ease-out"
+              />
+            </div>
+          </div>
+        )}
+
         <dl className="grid grid-cols-3 gap-3 border-t border-white/15 pt-4 text-xs">
           <div>
             <dt className="text-sagi-brown-300 text-[11px]">Pokok Bulanan</dt>

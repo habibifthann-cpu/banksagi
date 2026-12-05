@@ -15,7 +15,7 @@ export default function TransactionConfirmCard({
   const total = (Number(amount) || 0) + (Number(adminFee) || 0);
 
   return (
-    <div className="rounded-2xl bg-sagi-cream-soft border border-sagi-border p-5 sm:p-6 space-y-5">
+    <div className="animate-sagi-scale-in rounded-2xl bg-sagi-cream-soft border border-sagi-border p-5 sm:p-6 space-y-5">
       <div className="flex items-center justify-between gap-3">
         <div>
           <span className="inline-block rounded-full bg-sagi-gold-100 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sagi-gold-600">
@@ -64,7 +64,7 @@ export default function TransactionConfirmCard({
           type="button"
           disabled={isSubmitting}
           onClick={onBack}
-          className="inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-sagi-sand text-sagi-brown-900 border border-sagi-border font-semibold text-sm px-4 py-3 transition-colors cursor-pointer disabled:opacity-50"
+          className="sagi-btn-press inline-flex items-center justify-center gap-2 rounded-xl bg-white hover:bg-sagi-sand text-sagi-brown-900 border border-sagi-border font-semibold text-sm px-4 py-3 cursor-pointer disabled:opacity-50"
         >
           <ArrowLeft className="h-4 w-4" />
           Ubah Data
@@ -74,7 +74,7 @@ export default function TransactionConfirmCard({
             type="button"
             disabled={isSubmitting}
             onClick={onCancel}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white hover:bg-sagi-danger-bg text-sagi-danger border border-sagi-danger/30 font-semibold text-sm px-4 py-3 transition-colors cursor-pointer disabled:opacity-50"
+            className="sagi-btn-press inline-flex items-center justify-center gap-1.5 rounded-xl bg-white hover:bg-sagi-danger-bg text-sagi-danger border border-sagi-danger/30 font-semibold text-sm px-4 py-3 cursor-pointer disabled:opacity-50"
           >
             <X className="h-4 w-4" />
             Batalkan
@@ -84,7 +84,7 @@ export default function TransactionConfirmCard({
           type="button"
           disabled={isSubmitting}
           onClick={onConfirm}
-          className="flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-bold text-sm px-5 py-3 transition-colors cursor-pointer disabled:opacity-50"
+          className="sagi-btn-press flex-1 inline-flex items-center justify-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-bold text-sm px-5 py-3 cursor-pointer disabled:opacity-50"
         >
           <CheckCircle2 className="h-4 w-4 text-sagi-gold-400" />
           {isSubmitting ? 'Memproses...' : 'Konfirmasi & Proses Transaksi'}

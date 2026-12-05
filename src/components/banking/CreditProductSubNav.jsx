@@ -25,9 +25,9 @@ export default function CreditProductSubNav({ currentSlug, currentName }) {
                 key={item.slug}
                 to={`/kredit/${item.slug}`}
                 className={[
-                  'inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors',
+                  'sagi-btn-press inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold',
                   active
-                    ? 'bg-sagi-brown-900 text-white'
+                    ? 'bg-sagi-brown-900 text-white shadow-sm'
                     : 'bg-sagi-cream-soft text-sagi-brown-700 border border-sagi-border hover:border-sagi-brown-900/40 hover:text-sagi-brown-900',
                 ].join(' ')}
               >

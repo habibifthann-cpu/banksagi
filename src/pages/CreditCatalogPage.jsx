@@ -6,6 +6,7 @@ import { CREDIT_CATEGORIES, CREDIT_PRODUCTS } from '../data/creditProducts';
 
 export default function CreditCatalogPage() {
   const [activeCategory, setActiveCategory] = useState('all');
+  const [hoveredRow, setHoveredRow] = useState(null);
 
   const filteredProducts =
     activeCategory === 'all'
@@ -201,9 +202,15 @@ export default function CreditCatalogPage() {
                 {CREDIT_PRODUCTS.map((p) => (
                   <tr
                     key={p.slug}
+                    onMouseEnter={() => setHoveredRow(p.slug)}
+                    onMouseLeave={() => setHoveredRow(null)}
                     className={[
                       'transition-colors',
-                      p.isFeatured ? 'bg-sagi-gold-100/35' : 'hover:bg-sagi-cream-soft/70',
+                      hoveredRow === p.slug
+                        ? 'bg-sagi-gold-100/55'
+                        : p.isFeatured
+                        ? 'bg-sagi-gold-100/35'
+                        : 'hover:bg-sagi-cream-soft/70',
                     ].join(' ')}
                   >
                     <td className="py-4 px-5 font-extrabold text-sagi-brown-900 whitespace-nowrap">
