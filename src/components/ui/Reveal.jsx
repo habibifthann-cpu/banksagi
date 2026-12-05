@@ -5,10 +5,11 @@ export default function Reveal({
   className = '',
   delay = 0,
   as: Component = 'div',
-  threshold = 0.1,
+  threshold = 0.04,
 }) {
   const ref = useRef(null);
   const [visible, setVisible] = useState(false);
+  const [hiddenDir, setHiddenDir] = useState('down'); // 'down' | 'up'
 
   useEffect(() => {
     const el = ref.current;
@@ -28,16 +29,26 @@ export default function Reveal({
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setVisible(true);
-            observer.unobserve(entry.target);
+          } else {
+            // Reset direction so element enters smoothly from top when scrolling up,
+            // or from bottom when scrolling down.
+            if (entry.boundingClientRect.top > 0) {
+              setHiddenDir('down');
+            } else if (entry.boundingClientRect.bottom < 0) {
+              setHiddenDir('up');
+            }
+            setVisible(false);
           }
         });
       },
-      { threshold, rootMargin: '0px 0px -30px 0px' }
+      { threshold, rootMargin: '0px 0px -16px 0px' }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
   }, [threshold]);
+
+  const hiddenTransform = hiddenDir === 'up' ? '-translate-y-3' : 'translate-y-3';
 
   return (
     <Component
@@ -47,8 +58,8 @@ export default function Reveal({
         transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
       }}
       className={[
-        'transition-all duration-700 will-change-transform',
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2.5',
+        'transition-all will-change-transform',
+        visible ? 'duration-650 opacity-100 translate-y-0' : `duration-300 opacity-0 ${hiddenTransform}`,
         className,
       ].join(' ')}
     >

@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowRight,
@@ -35,6 +36,31 @@ const ECOSYSTEM_ICONS = {
 };
 
 export default function HomePage() {
+  const [heroScrollOffset, setHeroScrollOffset] = useState(0);
+
+  useEffect(() => {
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    let rafId = null;
+    function handleScroll() {
+      if (rafId !== null) return;
+      rafId = requestAnimationFrame(() => {
+        const y = Math.min(420, Math.max(0, window.scrollY || 0));
+        setHeroScrollOffset(y);
+        rafId = null;
+      });
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId !== null) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   return (
     <div className="bg-sagi-cream">
       {/* 1. Hero Section */}
@@ -42,7 +68,10 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy & CTAs */}
-            <div className="lg:col-span-6 space-y-6">
+            <div
+              style={{ transform: `translate3d(0, ${(heroScrollOffset * 0.03).toFixed(1)}px, 0)` }}
+              className="lg:col-span-6 space-y-6 will-change-transform"
+            >
               <div
                 style={{ animationDelay: '0ms' }}
                 className="animate-sagi-fade-up inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800"
@@ -98,7 +127,13 @@ export default function HomePage() {
             </div>
 
             {/* Right Visual Showcase */}
-            <div style={{ animationDelay: '120ms' }} className="lg:col-span-6 animate-sagi-fade-up">
+            <div
+              style={{
+                animationDelay: '120ms',
+                transform: `translate3d(0, ${(-heroScrollOffset * 0.045).toFixed(1)}px, 0)`,
+              }}
+              className="lg:col-span-6 animate-sagi-fade-up will-change-transform"
+            >
               <DebitCardShowcase />
             </div>
           </div>
