@@ -1,5 +1,6 @@
 import { AlertCircle, Calculator } from 'lucide-react';
 import { formatNumberID, formatRupiah } from '../../utils/formatters';
+import AnimatedNumber from '../ui/AnimatedNumber';
 
 export default function CreditCalculator({
   product,
@@ -14,6 +15,10 @@ export default function CreditCalculator({
     product.maxPlafon,
     Math.max(product.minPlafon, numericPrincipal || product.minPlafon)
   );
+  const sliderProgress =
+    product.maxPlafon > product.minPlafon
+      ? ((sliderValue - product.minPlafon) / (product.maxPlafon - product.minPlafon)) * 100
+      : 0;
 
   function handleNumericInputChange(e) {
     const digitsOnly = e.target.value.replace(/\D/g, '');
@@ -91,7 +96,8 @@ export default function CreditCalculator({
             step={product.stepPlafon}
             value={sliderValue}
             onChange={(e) => onPrincipalChange(Number(e.target.value))}
-            className="w-full accent-sagi-brown-900 cursor-pointer"
+            style={{ '--slider-progress': `${sliderProgress}%` }}
+            className="sagi-slider w-full cursor-pointer"
           />
           <div className="mt-1 flex justify-between text-[11px] text-sagi-brown-500 tabular-nums">
             <span>Min: {formatRupiah(product.minPlafon)}</span>
@@ -109,9 +115,9 @@ export default function CreditCalculator({
                 type="button"
                 onClick={() => onPrincipalChange(preset.value)}
                 className={[
-                  'rounded-xl px-3 py-1.5 text-xs font-bold transition-colors cursor-pointer tabular-nums',
+                  'sagi-btn-press rounded-xl px-3 py-1.5 text-xs font-bold cursor-pointer tabular-nums',
                   active
-                    ? 'bg-sagi-brown-900 text-white'
+                    ? 'bg-sagi-brown-900 text-white shadow-sm'
                     : 'bg-sagi-sand/70 text-sagi-brown-800 border border-sagi-border hover:bg-sagi-sand',
                 ].join(' ')}
               >
@@ -136,7 +142,7 @@ export default function CreditCalculator({
                 type="button"
                 onClick={() => onTenorChange(t)}
                 className={[
-                  'rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold transition-colors cursor-pointer border tabular-nums',
+                  'sagi-btn-press rounded-xl py-2.5 px-3 text-xs sm:text-sm font-bold cursor-pointer border tabular-nums',
                   active
                     ? 'bg-sagi-brown-900 text-white border-sagi-brown-900 shadow-sagi-card'
                     : 'bg-sagi-cream-soft text-sagi-brown-900 border-sagi-border hover:border-sagi-brown-900/40',
@@ -162,7 +168,11 @@ export default function CreditCalculator({
 
         <div className="flex items-baseline gap-1.5">
           <p className="text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">
-            {result.isValid ? formatRupiah(result.monthlyInstallment) : '—'}
+            {result.isValid ? (
+              <AnimatedNumber value={result.monthlyInstallment} formatter={formatRupiah} />
+            ) : (
+              '—'
+            )}
           </p>
           <span className="text-xs text-sagi-brown-300">/ bulan</span>
         </div>
@@ -171,19 +181,31 @@ export default function CreditCalculator({
           <div>
             <dt className="text-sagi-brown-300 text-[11px]">Pokok Bulanan</dt>
             <dd className="mt-0.5 font-bold text-white tabular-nums">
-              {result.isValid ? formatRupiah(result.monthlyPrincipal) : '—'}
+              {result.isValid ? (
+                <AnimatedNumber value={result.monthlyPrincipal} formatter={formatRupiah} />
+              ) : (
+                '—'
+              )}
             </dd>
           </div>
           <div>
             <dt className="text-sagi-brown-300 text-[11px]">Total Bunga</dt>
             <dd className="mt-0.5 font-bold text-sagi-gold-400 tabular-nums">
-              {result.isValid ? formatRupiah(result.totalInterest) : '—'}
+              {result.isValid ? (
+                <AnimatedNumber value={result.totalInterest} formatter={formatRupiah} />
+              ) : (
+                '—'
+              )}
             </dd>
           </div>
           <div>
             <dt className="text-sagi-brown-300 text-[11px]">Total Pembayaran</dt>
             <dd className="mt-0.5 font-bold text-white tabular-nums">
-              {result.isValid ? formatRupiah(result.totalPayment) : '—'}
+              {result.isValid ? (
+                <AnimatedNumber value={result.totalPayment} formatter={formatRupiah} />
+              ) : (
+                '—'
+              )}
             </dd>
           </div>
         </dl>

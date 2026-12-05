@@ -12,6 +12,9 @@ import {
 } from 'lucide-react';
 import logoSagi from '../../assets/bank-sagi-logo.png';
 import { EXTERNAL_APPLICATION_FORMS } from '../../data/externalLinks';
+import Reveal from '../ui/Reveal';
+import TiltCard from '../ui/TiltCard';
+import { useToast } from '../ui/ToastProvider';
 import SavingsProductSubNav from './SavingsProductSubNav';
 
 function downloadProductSummary(product) {
@@ -62,6 +65,7 @@ function downloadProductSummary(product) {
 export default function SavingsDetailTemplate({ product, onOpenApplication }) {
   const { cardVisual } = product;
   const externalFormUrl = EXTERNAL_APPLICATION_FORMS[product.slug];
+  const { showToast } = useToast();
 
   return (
     <div className="bg-sagi-cream">
@@ -72,9 +76,9 @@ export default function SavingsDetailTemplate({ product, onOpenApplication }) {
         <div className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-10 shadow-sagi-card">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Product Info & Metrics */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 space-y-5 animate-sagi-fade-up">
               <div className="inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800">
-                <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
+                <span className="h-2 w-2 rounded-full bg-sagi-gold-500 animate-sagi-pulse-soft" />
                 {product.categoryBadge}
               </div>
 
@@ -131,8 +135,11 @@ export default function SavingsDetailTemplate({ product, onOpenApplication }) {
 
                 <button
                   type="button"
-                  onClick={() => downloadProductSummary(product)}
-                  className="inline-flex items-center gap-2 rounded-xl bg-sagi-cream-soft hover:bg-sagi-sand text-sagi-brown-900 border border-sagi-border font-semibold text-sm px-5 py-3 transition-colors cursor-pointer"
+                  onClick={() => {
+                    downloadProductSummary(product);
+                    showToast(`Ringkasan ${product.name} (.txt) berhasil diunduh.`);
+                  }}
+                  className="sagi-btn-press inline-flex items-center gap-2 rounded-xl bg-sagi-cream-soft hover:bg-sagi-sand text-sagi-brown-900 border border-sagi-border font-semibold text-sm px-5 py-3 cursor-pointer"
                 >
                   <Download className="h-4 w-4 text-sagi-gold-600" />
                   {product.slug === 'sagi-giro'
@@ -150,6 +157,7 @@ export default function SavingsDetailTemplate({ product, onOpenApplication }) {
             {/* Right Visual Card */}
             <div className="lg:col-span-5">
               {cardVisual.variant === 'giro' ? (
+                <TiltCard maxTilt={6} className="rounded-3xl">
                 <div className="rounded-3xl bg-gradient-to-br from-[#3B2111] via-[#261409] to-[#170B04] text-white p-6 sm:p-7 shadow-sagi-elevated border border-sagi-gold-400/20 space-y-5">
                   <div className="flex items-start justify-between gap-3">
                     <div>
@@ -190,6 +198,7 @@ export default function SavingsDetailTemplate({ product, onOpenApplication }) {
                     </span>
                   </div>
                 </div>
+                </TiltCard>
               ) : (
                 <div className="relative rounded-3xl bg-sagi-cream-soft border border-sagi-border p-6 sm:p-8 flex flex-col items-center justify-center">
                   <span className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-white border border-sagi-border px-3.5 py-1 text-[11px] font-bold text-sagi-brown-800 shadow-sm">
@@ -197,7 +206,8 @@ export default function SavingsDetailTemplate({ product, onOpenApplication }) {
                     {cardVisual.badge}
                   </span>
 
-                  <div className="w-full max-w-[350px] rounded-2xl bg-gradient-to-br from-[#3B2111] via-[#261409] to-[#170B04] text-white p-5 sm:p-6 shadow-2xl border border-sagi-gold-400/25">
+                  <TiltCard maxTilt={8} className="w-full max-w-[350px] rounded-2xl">
+                  <div className="w-full rounded-2xl bg-gradient-to-br from-[#3B2111] via-[#261409] to-[#170B04] text-white p-5 sm:p-6 shadow-2xl border border-sagi-gold-400/25">
                     <div className="flex items-start justify-between">
                       <div className="flex items-center gap-2.5">
                         <img src={logoSagi} alt="" className="h-7 w-7 object-contain" />
@@ -239,6 +249,7 @@ export default function SavingsDetailTemplate({ product, onOpenApplication }) {
                       </div>
                     </div>
                   </div>
+                  </TiltCard>
                 </div>
               )}
             </div>
@@ -263,7 +274,7 @@ export default function SavingsDetailTemplate({ product, onOpenApplication }) {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           {/* Left: Keunggulan & Persyaratan */}
-          <div className="lg:col-span-6 space-y-6">
+          <Reveal className="lg:col-span-6 space-y-6">
             <article className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-7 shadow-sagi-card">
               <h3 className="text-lg font-extrabold text-sagi-brown-900">
                 {product.advantagesTitle}
@@ -309,10 +320,10 @@ export default function SavingsDetailTemplate({ product, onOpenApplication }) {
                 ))}
               </ol>
             </article>
-          </div>
+          </Reveal>
 
           {/* Right: Spesifikasi & Ketentuan Tarif */}
-          <div className="lg:col-span-6 rounded-3xl bg-white border border-sagi-border overflow-hidden shadow-sagi-card">
+          <Reveal delay={100} className="lg:col-span-6 rounded-3xl bg-white border border-sagi-border overflow-hidden shadow-sagi-card">
             <div className="bg-sagi-brown-900 text-white px-6 py-5 flex items-center justify-between gap-3">
               <div>
                 <h3 className="text-base sm:text-lg font-extrabold">{product.tariffTitle}</h3>
@@ -347,7 +358,7 @@ export default function SavingsDetailTemplate({ product, onOpenApplication }) {
               suku bunga, dan ketentuan tarif di atas berlaku transparan sesuai ketentuan produk{' '}
               {product.name} BANK SAGI.
             </div>
-          </div>
+          </Reveal>
         </div>
       </section>
 

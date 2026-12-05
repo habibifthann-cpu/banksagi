@@ -4,7 +4,9 @@ import { ArrowLeft, ArrowRight, CheckCircle2, Quote, ShieldCheck } from 'lucide-
 import CreditApplicationModal from '../components/banking/CreditApplicationModal';
 import CreditCalculator from '../components/banking/CreditCalculator';
 import CreditProductSubNav from '../components/banking/CreditProductSubNav';
+import AnimatedNumber from '../components/ui/AnimatedNumber';
 import PagePlaceholder from '../components/ui/PagePlaceholder';
+import Reveal from '../components/ui/Reveal';
 import { getCreditProductBySlug } from '../data/creditProducts';
 import { calculateCreditSimulation } from '../utils/financeCalculators';
 import { formatRupiah } from '../utils/formatters';
@@ -54,13 +56,13 @@ export default function CreditDetailPage() {
 
       {/* 1. Hero Summary Card */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-8">
-        <div className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-10 shadow-sagi-card space-y-6">
+        <div className="animate-sagi-fade-up rounded-3xl bg-white border border-sagi-border p-6 sm:p-10 shadow-sagi-card space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800">
               {product.heroBadge}
             </span>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-sagi-cream-soft border border-sagi-border px-3 py-1 text-[11px] font-bold text-sagi-brown-800">
-              <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
+              <span className="h-2 w-2 rounded-full bg-sagi-gold-500 animate-sagi-pulse-soft" />
               Fasilitas Tersedia
             </span>
           </div>
@@ -145,7 +147,8 @@ export default function CreditDetailPage() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           {/* Left: Tujuan Penggunaan & Manfaat Kredit */}
-          <article className="lg:col-span-6 rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card space-y-5">
+          <Reveal className="lg:col-span-6">
+          <article className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="text-xl font-extrabold text-sagi-brown-900">
@@ -191,9 +194,11 @@ export default function CreditDetailPage() {
               ))}
             </div>
           </article>
+          </Reveal>
 
           {/* Right: Persyaratan Pengajuan Simulasi */}
-          <article className="lg:col-span-6 rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card space-y-5">
+          <Reveal delay={100} className="lg:col-span-6">
+          <article className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <h2 className="text-xl font-extrabold text-sagi-brown-900">
@@ -227,6 +232,7 @@ export default function CreditDetailPage() {
               ))}
             </ol>
           </article>
+          </Reveal>
         </div>
       </section>
 
@@ -278,7 +284,11 @@ export default function CreditDetailPage() {
               <div className="py-3 flex items-center justify-between gap-3">
                 <dt className="text-sagi-brown-600">Plafon Pinjaman</dt>
                 <dd className="font-bold text-sagi-brown-900 tabular-nums">
-                  {calculationResult.isValid ? formatRupiah(calculationResult.principal) : '—'}
+                  {calculationResult.isValid ? (
+                    <AnimatedNumber value={calculationResult.principal} formatter={formatRupiah} />
+                  ) : (
+                    '—'
+                  )}
                 </dd>
               </div>
               <div className="py-3 flex items-center justify-between gap-3">
@@ -290,9 +300,14 @@ export default function CreditDetailPage() {
               <div className="py-3 flex items-center justify-between gap-3">
                 <dt className="text-sagi-brown-600">Estimasi Cicilan / Bln</dt>
                 <dd className="font-extrabold text-sagi-gold-600 tabular-nums">
-                  {calculationResult.isValid
-                    ? formatRupiah(calculationResult.monthlyInstallment)
-                    : '—'}
+                  {calculationResult.isValid ? (
+                    <AnimatedNumber
+                      value={calculationResult.monthlyInstallment}
+                      formatter={formatRupiah}
+                    />
+                  ) : (
+                    '—'
+                  )}
                 </dd>
               </div>
             </dl>
@@ -300,7 +315,7 @@ export default function CreditDetailPage() {
             <button
               type="button"
               onClick={() => setModalOpen(true)}
-              className="w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-bold text-sm py-3.5 px-5 transition-colors cursor-pointer shadow-sagi-card"
+              className="sagi-btn-press w-full inline-flex items-center justify-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-bold text-sm py-3.5 px-5 cursor-pointer shadow-sagi-card"
             >
               Ajukan {product.name}
               <ArrowRight className="h-4 w-4" />

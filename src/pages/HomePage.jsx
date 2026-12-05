@@ -12,6 +12,7 @@ import {
   Zap,
 } from 'lucide-react';
 import DebitCardShowcase from '../components/banking/DebitCardShowcase';
+import Reveal from '../components/ui/Reveal';
 import {
   ECOSYSTEM_SERVICES,
   HERO_HIGHLIGHTS,
@@ -41,9 +42,9 @@ export default function HomePage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy & CTAs */}
-            <div className="lg:col-span-6 space-y-6">
+            <div className="lg:col-span-6 space-y-6 animate-sagi-fade-up">
               <div className="inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800">
-                <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
+                <span className="h-2 w-2 rounded-full bg-sagi-gold-500 animate-sagi-pulse-soft" />
                 Digital-First, Human-Supported
               </div>
 
@@ -62,13 +63,13 @@ export default function HomePage() {
               <div className="flex flex-wrap items-center gap-3.5 pt-1">
                 <Link
                   to="/simpanan"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-semibold text-sm sm:text-base px-6 py-3.5 shadow-sagi-card transition-colors"
+                  className="sagi-btn-press inline-flex items-center justify-center gap-2 rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white font-semibold text-sm sm:text-base px-6 py-3.5 shadow-sagi-card hover:shadow-sagi-elevated"
                 >
                   Jelajahi Produk Simpanan
                 </Link>
                 <Link
                   to="/profil-bank"
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/80 hover:bg-white text-sagi-brown-900 border border-sagi-brown-900/25 font-semibold text-sm sm:text-base px-6 py-3.5 transition-colors"
+                  className="sagi-btn-press inline-flex items-center justify-center gap-2 rounded-xl bg-white/80 hover:bg-white text-sagi-brown-900 border border-sagi-brown-900/25 font-semibold text-sm sm:text-base px-6 py-3.5"
                 >
                   Filosofi SAGI
                 </Link>
@@ -120,29 +121,28 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {HOME_PHILOSOPHY_CARDS.map((card) => {
+            {HOME_PHILOSOPHY_CARDS.map((card, index) => {
               const Icon = PHILOSOPHY_ICONS[card.icon];
               return (
-                <article
-                  key={card.id}
-                  className="flex flex-col justify-between rounded-2xl bg-sagi-cream-soft border border-sagi-border p-6 sm:p-7 shadow-sagi-card"
-                >
-                  <div>
-                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sagi-gold-100 text-sagi-gold-600 mb-5">
-                      <Icon className="h-5 w-5" />
+                <Reveal key={card.id} delay={index * 90}>
+                  <article className="group sagi-card-interactive h-full flex flex-col justify-between rounded-2xl bg-sagi-cream-soft border border-sagi-border hover:border-sagi-gold-500/45 p-6 sm:p-7 shadow-sagi-card">
+                    <div>
+                      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sagi-gold-100 text-sagi-gold-600 mb-5 transition-transform duration-300 group-hover:scale-110">
+                        <Icon className="h-5 w-5" />
+                      </div>
+                      <h3 className="text-lg font-bold text-sagi-brown-900 leading-snug">
+                        {card.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm text-sagi-brown-600 leading-relaxed">
+                        {card.description}
+                      </p>
                     </div>
-                    <h3 className="text-lg font-bold text-sagi-brown-900 leading-snug">
-                      {card.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm text-sagi-brown-600 leading-relaxed">
-                      {card.description}
-                    </p>
-                  </div>
 
-                  <div className="mt-6 pt-4 border-t border-sagi-border">
-                    <span className="text-xs font-bold text-sagi-gold-600">{card.tag}</span>
-                  </div>
-                </article>
+                    <div className="mt-6 pt-4 border-t border-sagi-border">
+                      <span className="text-xs font-bold text-sagi-gold-600">{card.tag}</span>
+                    </div>
+                  </article>
+                </Reveal>
               );
             })}
           </div>
@@ -166,47 +166,48 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {ECOSYSTEM_SERVICES.map((service) => {
+            {ECOSYSTEM_SERVICES.map((service, index) => {
               const Icon = ECOSYSTEM_ICONS[service.icon];
               return (
-                <Link
-                  key={service.id}
-                  to={service.to}
-                  className={[
-                    'group flex flex-col justify-between rounded-2xl p-6 transition-all duration-150 shadow-sagi-card hover:-translate-y-0.5',
-                    service.featured
-                      ? 'bg-white border-2 border-sagi-brown-900'
-                      : 'bg-sagi-cream-soft border border-sagi-border hover:border-sagi-brown-900/40',
-                  ].join(' ')}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-5">
-                      <span
-                        className={[
-                          'inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold',
-                          service.featured
-                            ? 'bg-sagi-brown-900 text-white'
-                            : 'bg-sagi-gold-100 text-sagi-brown-800 border border-sagi-gold-500/20',
-                        ].join(' ')}
-                      >
-                        {service.statusLabel}
-                      </span>
-                      <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sagi-brown-900 text-sagi-gold-400">
-                        <Icon className="h-5 w-5" />
+                <Reveal key={service.id} delay={index * 75}>
+                  <Link
+                    to={service.to}
+                    className={[
+                      'group sagi-card-interactive h-full flex flex-col justify-between rounded-2xl p-6 shadow-sagi-card',
+                      service.featured
+                        ? 'bg-white border-2 border-sagi-brown-900'
+                        : 'bg-sagi-cream-soft border border-sagi-border hover:border-sagi-brown-900/40',
+                    ].join(' ')}
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 mb-5">
+                        <span
+                          className={[
+                            'inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-bold',
+                            service.featured
+                              ? 'bg-sagi-brown-900 text-white'
+                              : 'bg-sagi-gold-100 text-sagi-brown-800 border border-sagi-gold-500/20',
+                          ].join(' ')}
+                        >
+                          {service.statusLabel}
+                        </span>
+                        <div className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-sagi-brown-900 text-sagi-gold-400 transition-transform duration-300 group-hover:scale-110">
+                          <Icon className="h-5 w-5" />
+                        </div>
                       </div>
+
+                      <h3 className="text-lg font-bold text-sagi-brown-900">{service.title}</h3>
+                      <p className="mt-2 text-xs sm:text-sm text-sagi-brown-600 leading-relaxed">
+                        {service.description}
+                      </p>
                     </div>
 
-                    <h3 className="text-lg font-bold text-sagi-brown-900">{service.title}</h3>
-                    <p className="mt-2 text-xs sm:text-sm text-sagi-brown-600 leading-relaxed">
-                      {service.description}
-                    </p>
-                  </div>
-
-                  <div className="mt-6 pt-3 border-t border-sagi-border flex items-center justify-between text-xs font-bold text-sagi-brown-900 group-hover:text-sagi-gold-600 transition-colors">
-                    <span>{service.ctaLabel}</span>
-                    <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-                  </div>
-                </Link>
+                    <div className="mt-6 pt-3 border-t border-sagi-border flex items-center justify-between text-xs font-bold text-sagi-brown-900 group-hover:text-sagi-gold-600 transition-colors">
+                      <span>{service.ctaLabel}</span>
+                      <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
+                    </div>
+                  </Link>
+                </Reveal>
               );
             })}
           </div>
@@ -241,60 +242,61 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {HOME_SAVINGS_PREVIEW.map((product) => (
-              <article
-                key={product.slug}
-                className={[
-                  'relative flex flex-col justify-between rounded-2xl bg-white p-6 shadow-sagi-card transition-shadow hover:shadow-sagi-elevated',
-                  product.highlighted
-                    ? 'border-2 border-sagi-brown-900'
-                    : 'border border-sagi-border',
-                ].join(' ')}
-              >
-                {product.badgeTop && (
-                  <span className="absolute -top-3 left-5 rounded-full bg-sagi-gold-500 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sagi-brown-950 shadow-sm">
-                    {product.badgeTop}
-                  </span>
-                )}
-
-                <div>
-                  <span className="inline-block rounded-full bg-sagi-sand px-2.5 py-1 text-[11px] font-semibold text-sagi-brown-700">
-                    {product.categoryLabel}
-                  </span>
-
-                  <h3 className="mt-3 text-xl font-extrabold text-sagi-brown-900 leading-snug">
-                    {product.name}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-sagi-brown-600 leading-relaxed min-h-[38px]">
-                    {product.description}
-                  </p>
-
-                  <dl className="mt-5 space-y-2.5 border-t border-sagi-border pt-4 text-xs">
-                    {product.metrics.map((m) => (
-                      <div key={m.label} className="flex items-center justify-between gap-2">
-                        <dt className="text-sagi-brown-600">{m.label}</dt>
-                        <dd className="font-bold text-sagi-brown-900 tabular-nums text-right">
-                          {m.value}
-                        </dd>
-                      </div>
-                    ))}
-                  </dl>
-
-                  <div className="mt-4 pt-3 border-t border-sagi-border text-xs">
-                    <p className="text-sagi-brown-600">{product.facilityLabel}</p>
-                    <p className="mt-1 font-bold text-sagi-brown-900 leading-snug">
-                      {product.facilityText}
-                    </p>
-                  </div>
-                </div>
-
-                <Link
-                  to={`/simpanan/${product.slug}`}
-                  className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white text-xs sm:text-sm font-semibold py-2.5 px-4 transition-colors"
+            {HOME_SAVINGS_PREVIEW.map((product, index) => (
+              <Reveal key={product.slug} delay={index * 75}>
+                <article
+                  className={[
+                    'sagi-card-interactive h-full relative flex flex-col justify-between rounded-2xl bg-white p-6 shadow-sagi-card',
+                    product.highlighted
+                      ? 'border-2 border-sagi-brown-900'
+                      : 'border border-sagi-border hover:border-sagi-brown-900/35',
+                  ].join(' ')}
                 >
-                  Lihat Detail Produk
-                </Link>
-              </article>
+                  {product.badgeTop && (
+                    <span className="absolute -top-3 left-5 rounded-full bg-sagi-gold-500 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sagi-brown-950 shadow-sm">
+                      {product.badgeTop}
+                    </span>
+                  )}
+
+                  <div>
+                    <span className="inline-block rounded-full bg-sagi-sand px-2.5 py-1 text-[11px] font-semibold text-sagi-brown-700">
+                      {product.categoryLabel}
+                    </span>
+
+                    <h3 className="mt-3 text-xl font-extrabold text-sagi-brown-900 leading-snug">
+                      {product.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-sagi-brown-600 leading-relaxed min-h-[38px]">
+                      {product.description}
+                    </p>
+
+                    <dl className="mt-5 space-y-2.5 border-t border-sagi-border pt-4 text-xs">
+                      {product.metrics.map((m) => (
+                        <div key={m.label} className="flex items-center justify-between gap-2">
+                          <dt className="text-sagi-brown-600">{m.label}</dt>
+                          <dd className="font-bold text-sagi-brown-900 tabular-nums text-right">
+                            {m.value}
+                          </dd>
+                        </div>
+                      ))}
+                    </dl>
+
+                    <div className="mt-4 pt-3 border-t border-sagi-border text-xs">
+                      <p className="text-sagi-brown-600">{product.facilityLabel}</p>
+                      <p className="mt-1 font-bold text-sagi-brown-900 leading-snug">
+                        {product.facilityText}
+                      </p>
+                    </div>
+                  </div>
+
+                  <Link
+                    to={`/simpanan/${product.slug}`}
+                    className="sagi-btn-press mt-6 inline-flex w-full items-center justify-center rounded-xl bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white text-xs sm:text-sm font-semibold py-2.5 px-4"
+                  >
+                    Lihat Detail Produk
+                  </Link>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -327,68 +329,69 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {HOME_CREDIT_PREVIEW.map((credit) => (
-              <article
-                key={credit.slug}
-                className={[
-                  'relative flex flex-col justify-between rounded-2xl bg-sagi-cream-soft p-6 shadow-sagi-card transition-shadow hover:shadow-sagi-elevated',
-                  credit.highlighted
-                    ? 'border-2 border-sagi-gold-500'
-                    : 'border border-sagi-border',
-                ].join(' ')}
-              >
-                {credit.badgeTop && (
-                  <span className="absolute -top-3 left-5 rounded-full bg-sagi-brown-900 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sagi-gold-400 shadow-sm">
-                    {credit.badgeTop}
-                  </span>
-                )}
-
-                <div>
-                  <span className="inline-block rounded-full bg-white border border-sagi-border px-2.5 py-1 text-[11px] font-semibold text-sagi-brown-700">
-                    {credit.categoryLabel}
-                  </span>
-
-                  <h3 className="mt-3 text-xl font-extrabold text-sagi-brown-900 leading-snug">
-                    {credit.name}
-                  </h3>
-                  <p className="mt-1.5 text-xs text-sagi-brown-600 leading-relaxed min-h-[38px]">
-                    {credit.description}
-                  </p>
-
-                  <dl className="mt-5 space-y-2.5 border-t border-sagi-border pt-4 text-xs">
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-sagi-brown-600">Plafon:</dt>
-                      <dd className="font-bold text-sagi-brown-900 tabular-nums">{credit.plafon}</dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-sagi-brown-600">Tenor:</dt>
-                      <dd className="font-bold text-sagi-brown-900 tabular-nums">{credit.tenor}</dd>
-                    </div>
-                    <div className="flex items-center justify-between gap-2">
-                      <dt className="text-sagi-brown-600">Suku Bunga:</dt>
-                      <dd className="font-bold text-sagi-gold-600 tabular-nums">{credit.rate}</dd>
-                    </div>
-                  </dl>
-
-                  <div className="mt-4 pt-3 border-t border-sagi-border text-xs">
-                    <p className="text-sagi-brown-600">Sasaran Nasabah:</p>
-                    <p className="mt-1 font-semibold text-sagi-brown-900">{credit.target}</p>
-                  </div>
-                </div>
-
-                <Link
-                  to={`/kredit/${credit.slug}`}
+            {HOME_CREDIT_PREVIEW.map((credit, index) => (
+              <Reveal key={credit.slug} delay={index * 75}>
+                <article
                   className={[
-                    'mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-xl text-xs sm:text-sm font-semibold py-2.5 px-4 transition-colors',
+                    'sagi-card-interactive h-full relative flex flex-col justify-between rounded-2xl bg-sagi-cream-soft p-6 shadow-sagi-card',
                     credit.highlighted
-                      ? 'bg-sagi-gold-500 hover:bg-sagi-gold-400 text-sagi-brown-950'
-                      : 'bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white',
+                      ? 'border-2 border-sagi-gold-500'
+                      : 'border border-sagi-border hover:border-sagi-brown-900/35',
                   ].join(' ')}
                 >
-                  Lihat Detail Kredit
-                  <ArrowRight className="h-3.5 w-3.5" />
-                </Link>
-              </article>
+                  {credit.badgeTop && (
+                    <span className="absolute -top-3 left-5 rounded-full bg-sagi-brown-900 px-3 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sagi-gold-400 shadow-sm">
+                      {credit.badgeTop}
+                    </span>
+                  )}
+
+                  <div>
+                    <span className="inline-block rounded-full bg-white border border-sagi-border px-2.5 py-1 text-[11px] font-semibold text-sagi-brown-700">
+                      {credit.categoryLabel}
+                    </span>
+
+                    <h3 className="mt-3 text-xl font-extrabold text-sagi-brown-900 leading-snug">
+                      {credit.name}
+                    </h3>
+                    <p className="mt-1.5 text-xs text-sagi-brown-600 leading-relaxed min-h-[38px]">
+                      {credit.description}
+                    </p>
+
+                    <dl className="mt-5 space-y-2.5 border-t border-sagi-border pt-4 text-xs">
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="text-sagi-brown-600">Plafon:</dt>
+                        <dd className="font-bold text-sagi-brown-900 tabular-nums">{credit.plafon}</dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="text-sagi-brown-600">Tenor:</dt>
+                        <dd className="font-bold text-sagi-brown-900 tabular-nums">{credit.tenor}</dd>
+                      </div>
+                      <div className="flex items-center justify-between gap-2">
+                        <dt className="text-sagi-brown-600">Suku Bunga:</dt>
+                        <dd className="font-bold text-sagi-gold-600 tabular-nums">{credit.rate}</dd>
+                      </div>
+                    </dl>
+
+                    <div className="mt-4 pt-3 border-t border-sagi-border text-xs">
+                      <p className="text-sagi-brown-600">Sasaran Nasabah:</p>
+                      <p className="mt-1 font-semibold text-sagi-brown-900">{credit.target}</p>
+                    </div>
+                  </div>
+
+                  <Link
+                    to={`/kredit/${credit.slug}`}
+                    className={[
+                      'group sagi-btn-press mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-xl text-xs sm:text-sm font-semibold py-2.5 px-4',
+                      credit.highlighted
+                        ? 'bg-sagi-gold-500 hover:bg-sagi-gold-400 text-sagi-brown-950'
+                        : 'bg-sagi-brown-900 hover:bg-sagi-brown-800 text-white',
+                    ].join(' ')}
+                  >
+                    Lihat Detail Kredit
+                    <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
+                  </Link>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -397,7 +400,8 @@ export default function HomePage() {
       {/* 6. Komitmen Layanan Terpercaya (Banner Promosi & Profil Bank CTA) */}
       <section className="py-16 sm:py-20 bg-sagi-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sagi-brown-900 via-[#2E190C] to-sagi-brown-950 text-white p-7 sm:p-10 lg:p-12 shadow-sagi-elevated">
+          <Reveal>
+            <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-sagi-brown-900 via-[#2E190C] to-sagi-brown-950 text-white p-7 sm:p-10 lg:p-12 shadow-sagi-elevated">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
               <div className="lg:col-span-7 space-y-5">
                 <span className="inline-block rounded-full bg-sagi-gold-500/20 border border-sagi-gold-400/30 px-3.5 py-1 text-[11px] font-bold uppercase tracking-wider text-sagi-gold-400">
@@ -463,6 +467,7 @@ export default function HomePage() {
               </div>
             </div>
           </div>
+          </Reveal>
         </div>
       </section>
     </div>

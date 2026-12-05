@@ -12,6 +12,8 @@ import {
   Users,
 } from 'lucide-react';
 import logoSagi from '../assets/bank-sagi-logo.png';
+import Reveal from '../components/ui/Reveal';
+import TiltCard from '../components/ui/TiltCard';
 import {
   BANK_IDENTITY,
   BANK_STORY,
@@ -46,7 +48,7 @@ export default function BankProfilePage() {
       <section className="relative overflow-hidden border-b border-sagi-border bg-gradient-to-br from-sagi-cream-soft via-sagi-cream to-sagi-sand/80">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 space-y-5 animate-sagi-fade-up">
               <Link
                 to="/"
                 className="inline-flex items-center gap-1.5 text-xs font-bold text-sagi-brown-700 hover:text-sagi-brown-900 transition-colors"
@@ -91,7 +93,8 @@ export default function BankProfilePage() {
 
             {/* Right Editorial Brand Emblem Card */}
             <div className="lg:col-span-5">
-              <div className="relative overflow-hidden rounded-3xl border border-sagi-border bg-gradient-to-br from-[#F2E7D7] via-[#EAD8BF] to-[#DBC09A] p-8 shadow-sagi-elevated">
+              <TiltCard maxTilt={7} className="rounded-3xl">
+                <div className="relative overflow-hidden rounded-3xl border border-sagi-border bg-gradient-to-br from-[#F2E7D7] via-[#EAD8BF] to-[#DBC09A] p-8 shadow-sagi-elevated">
                 <div
                   aria-hidden="true"
                   className="pointer-events-none absolute -top-12 -right-12 h-44 w-44 rounded-full bg-sagi-gold-400/25 blur-2xl"
@@ -121,6 +124,7 @@ export default function BankProfilePage() {
                   </div>
                 </div>
               </div>
+              </TiltCard>
             </div>
           </div>
         </div>
@@ -272,24 +276,23 @@ export default function BankProfilePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {CORE_VALUES.map((val) => {
+            {CORE_VALUES.map((val, index) => {
               const Icon = VALUE_ICONS[val.icon];
               return (
-                <article
-                  key={val.id}
-                  className="rounded-2xl bg-white border border-sagi-border p-6 shadow-sagi-card"
-                >
-                  <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sagi-gold-100 text-sagi-gold-600 mb-5">
-                    <Icon className="h-5 w-5" />
-                  </div>
-                  <h3 className="text-xl font-extrabold text-sagi-brown-900">{val.title}</h3>
-                  <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-sagi-gold-600">
-                    {val.subtitle}
-                  </p>
-                  <p className="mt-3 text-xs sm:text-sm text-sagi-brown-600 leading-relaxed">
-                    {val.description}
-                  </p>
-                </article>
+                <Reveal key={val.id} delay={index * 80}>
+                  <article className="group sagi-card-interactive h-full rounded-2xl bg-white border border-sagi-border hover:border-sagi-gold-500/45 p-6 shadow-sagi-card">
+                    <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-sagi-gold-100 text-sagi-gold-600 mb-5 transition-transform duration-300 group-hover:scale-110">
+                      <Icon className="h-5 w-5" />
+                    </div>
+                    <h3 className="text-xl font-extrabold text-sagi-brown-900">{val.title}</h3>
+                    <p className="mt-1 text-[11px] font-bold uppercase tracking-wider text-sagi-gold-600">
+                      {val.subtitle}
+                    </p>
+                    <p className="mt-3 text-xs sm:text-sm text-sagi-brown-600 leading-relaxed">
+                      {val.description}
+                    </p>
+                  </article>
+                </Reveal>
               );
             })}
           </div>
@@ -309,21 +312,20 @@ export default function BankProfilePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {COMPETITIVE_ADVANTAGES.map((item) => (
-              <article
-                key={item.number}
-                className="rounded-2xl bg-sagi-cream-soft border border-sagi-border p-6"
-              >
-                <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sagi-gold-100 text-xs font-extrabold text-sagi-brown-900 tabular-nums mb-4">
-                  {item.number}
-                </span>
-                <h3 className="text-base font-bold text-sagi-brown-900 leading-snug">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-xs sm:text-sm text-sagi-brown-600 leading-relaxed">
-                  {item.description}
-                </p>
-              </article>
+            {COMPETITIVE_ADVANTAGES.map((item, index) => (
+              <Reveal key={item.number} delay={index * 80}>
+                <article className="sagi-card-interactive h-full rounded-2xl bg-sagi-cream-soft border border-sagi-border hover:border-sagi-gold-500/45 p-6">
+                  <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-sagi-gold-100 text-xs font-extrabold text-sagi-brown-900 tabular-nums mb-4">
+                    {item.number}
+                  </span>
+                  <h3 className="text-base font-bold text-sagi-brown-900 leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-xs sm:text-sm text-sagi-brown-600 leading-relaxed">
+                    {item.description}
+                  </p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>

@@ -6,6 +6,7 @@ import {
   DEPOSIT_TENORS,
 } from '../../utils/financeCalculators';
 import { formatNumberID, formatRupiah } from '../../utils/formatters';
+import AnimatedNumber from '../ui/AnimatedNumber';
 
 const PRESET_AMOUNTS = [
   { label: 'Rp 5 Jt', value: 5_000_000 },
@@ -29,6 +30,8 @@ export default function DepositCalculator({
     DEPOSIT_MAX_AMOUNT,
     Math.max(DEPOSIT_MIN_AMOUNT, numericPrincipal || DEPOSIT_MIN_AMOUNT)
   );
+  const sliderProgress =
+    ((sliderValue - DEPOSIT_MIN_AMOUNT) / (DEPOSIT_MAX_AMOUNT - DEPOSIT_MIN_AMOUNT)) * 100;
   const selectedMaturity =
     DEPOSIT_MATURITY_OPTIONS.find((opt) => opt.id === maturityOption) ?? DEPOSIT_MATURITY_OPTIONS[1];
 
@@ -112,7 +115,8 @@ export default function DepositCalculator({
               step={500_000}
               value={sliderValue}
               onChange={(e) => onPrincipalChange(Number(e.target.value))}
-              className="w-full accent-sagi-brown-900 cursor-pointer"
+              style={{ '--slider-progress': `${sliderProgress}%` }}
+              className="sagi-slider w-full cursor-pointer"
             />
             <div className="mt-1 flex justify-between text-[11px] text-sagi-brown-500 tabular-nums">
               <span>Rp 1 Juta</span>
@@ -131,9 +135,9 @@ export default function DepositCalculator({
                   type="button"
                   onClick={() => onPrincipalChange(preset.value)}
                   className={[
-                    'rounded-xl px-3.5 py-1.5 text-xs font-bold transition-colors cursor-pointer tabular-nums',
+                    'sagi-btn-press rounded-xl px-3.5 py-1.5 text-xs font-bold cursor-pointer tabular-nums',
                     active
-                      ? 'bg-sagi-brown-900 text-white'
+                      ? 'bg-sagi-brown-900 text-white shadow-sm'
                       : 'bg-sagi-sand/70 text-sagi-brown-800 border border-sagi-border hover:bg-sagi-sand',
                   ].join(' ')}
                 >
@@ -158,7 +162,7 @@ export default function DepositCalculator({
                   type="button"
                   onClick={() => onTenorChange(tenor.months)}
                   className={[
-                    'relative rounded-2xl p-3.5 text-left transition-all cursor-pointer border',
+                    'sagi-btn-press relative rounded-2xl p-3.5 text-left cursor-pointer border',
                     active
                       ? 'bg-sagi-brown-900 text-white border-sagi-brown-900 shadow-sagi-card'
                       : 'bg-sagi-cream-soft text-sagi-brown-900 border-sagi-border hover:border-sagi-brown-900/40',
@@ -190,7 +194,7 @@ export default function DepositCalculator({
                   type="button"
                   onClick={() => onMaturityOptionChange(opt.id)}
                   className={[
-                    'rounded-2xl p-3.5 text-left transition-all cursor-pointer border',
+                    'sagi-btn-press rounded-2xl p-3.5 text-left cursor-pointer border',
                     active
                       ? 'bg-sagi-brown-900 text-white border-sagi-brown-900 shadow-sagi-card'
                       : 'bg-sagi-cream-soft text-sagi-brown-900 border-sagi-border hover:border-sagi-brown-900/40',
@@ -230,7 +234,11 @@ export default function DepositCalculator({
                 : 'Estimasi Total Dana Saat Jatuh Tempo (Pokok + Bunga Bersih)'}
             </p>
             <p className="mt-1 text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">
-              {result.isValid ? formatRupiah(result.totalAtMaturity) : '—'}
+              {result.isValid ? (
+                <AnimatedNumber value={result.totalAtMaturity} formatter={formatRupiah} />
+              ) : (
+                '—'
+              )}
             </p>
           </div>
 
@@ -238,7 +246,7 @@ export default function DepositCalculator({
             <div className="flex items-center justify-between gap-3">
               <dt className="text-sagi-brown-300">Nominal Penempatan Awal:</dt>
               <dd className="font-bold text-white tabular-nums">
-                {formatRupiah(result.principal)}
+                <AnimatedNumber value={result.principal} formatter={formatRupiah} />
               </dd>
             </div>
             <div className="flex items-center justify-between gap-3">
@@ -250,7 +258,7 @@ export default function DepositCalculator({
             <div className="flex items-center justify-between gap-3">
               <dt className="text-sagi-brown-300">Estimasi Bunga Kotor (Gross):</dt>
               <dd className="font-bold text-sagi-gold-400 tabular-nums">
-                + {formatRupiah(result.grossInterest)}
+                + <AnimatedNumber value={result.grossInterest} formatter={formatRupiah} />
               </dd>
             </div>
             <div className="flex items-center justify-between gap-3">
@@ -258,13 +266,19 @@ export default function DepositCalculator({
                 Estimasi Pajak Bunga 20% {result.isTaxable ? '(Pokok > Rp7,5 Jt)' : '(Bebas Pajak ≤ Rp7,5 Jt)'}:
               </dt>
               <dd className="font-bold text-[#F69C8E] tabular-nums">
-                {result.taxAmount > 0 ? `- ${formatRupiah(result.taxAmount)}` : 'Rp 0'}
+                {result.taxAmount > 0 ? (
+                  <>
+                    - <AnimatedNumber value={result.taxAmount} formatter={formatRupiah} />
+                  </>
+                ) : (
+                  'Rp 0'
+                )}
               </dd>
             </div>
             <div className="flex items-center justify-between gap-3 pt-2 border-t border-white/10">
               <dt className="font-bold text-white">Estimasi Bunga Bersih Diterima (Net):</dt>
               <dd className="font-extrabold text-sagi-gold-400 tabular-nums">
-                + {formatRupiah(result.netInterest)}
+                + <AnimatedNumber value={result.netInterest} formatter={formatRupiah} />
               </dd>
             </div>
           </dl>

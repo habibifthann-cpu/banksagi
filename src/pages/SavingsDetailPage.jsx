@@ -5,7 +5,10 @@ import DepositCalculator from '../components/banking/DepositCalculator';
 import SavingsApplicationModal from '../components/banking/SavingsApplicationModal';
 import SavingsDetailTemplate from '../components/banking/SavingsDetailTemplate';
 import SavingsProductSubNav from '../components/banking/SavingsProductSubNav';
+import AnimatedNumber from '../components/ui/AnimatedNumber';
 import PagePlaceholder from '../components/ui/PagePlaceholder';
+import Reveal from '../components/ui/Reveal';
+import TiltCard from '../components/ui/TiltCard';
 import { EXTERNAL_APPLICATION_FORMS } from '../data/externalLinks';
 import { getSavingsProductBySlug } from '../data/savingsProducts';
 import {
@@ -43,9 +46,9 @@ function SagiDepoDetailView({ product }) {
         <div className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-10 shadow-sagi-card">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             {/* Left Content */}
-            <div className="lg:col-span-7 space-y-5">
+            <div className="lg:col-span-7 space-y-5 animate-sagi-fade-up">
               <div className="inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800">
-                <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
+                <span className="h-2 w-2 rounded-full bg-sagi-gold-500 animate-sagi-pulse-soft" />
                 {product.categoryBadge}
               </div>
 
@@ -110,6 +113,7 @@ function SagiDepoDetailView({ product }) {
 
             {/* Right Live Bilyet Elektronik Preview */}
             <div className="lg:col-span-5">
+              <TiltCard maxTilt={6} className="rounded-3xl">
               <div className="rounded-3xl bg-gradient-to-br from-[#3B2111] via-[#261409] to-[#170B04] text-white p-6 shadow-sagi-elevated border border-sagi-gold-400/25 space-y-5">
                 <div className="flex items-start justify-between gap-3 border-b border-white/10 pb-4">
                   <div>
@@ -142,7 +146,7 @@ function SagiDepoDetailView({ product }) {
                   </p>
                   <div className="mt-1 flex items-baseline justify-between gap-2">
                     <p className="text-2xl font-extrabold text-white tabular-nums">
-                      {formatRupiah(calculationResult.principal)}
+                      <AnimatedNumber value={calculationResult.principal} formatter={formatRupiah} />
                     </p>
                     <span className="rounded-md bg-sagi-gold-500/20 px-2 py-0.5 text-[11px] font-bold text-sagi-gold-400 tabular-nums">
                       {calculationResult.tenor.rateText} p.a.
@@ -154,7 +158,7 @@ function SagiDepoDetailView({ product }) {
                   <div className="flex justify-between gap-2">
                     <span className="text-sagi-brown-300">Estimasi Bunga Bersih</span>
                     <span className="font-bold text-sagi-gold-400 tabular-nums">
-                      + {formatRupiah(calculationResult.netInterest)}
+                      + <AnimatedNumber value={calculationResult.netInterest} formatter={formatRupiah} />
                     </span>
                   </div>
                   <div className="flex justify-between gap-2">
@@ -168,6 +172,7 @@ function SagiDepoDetailView({ product }) {
                   <span className="font-bold text-sagi-gold-400">E-BILYET</span>
                 </div>
               </div>
+              </TiltCard>
             </div>
           </div>
         </div>
@@ -175,6 +180,7 @@ function SagiDepoDetailView({ product }) {
 
       {/* 2. Interactive Deposit Calculator */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
+        <Reveal>
         <DepositCalculator
           principalInput={principalInput}
           onPrincipalChange={setPrincipalInput}
@@ -184,6 +190,7 @@ function SagiDepoDetailView({ product }) {
           onMaturityOptionChange={setMaturityOption}
           result={calculationResult}
         />
+        </Reveal>
       </section>
 
       {/* 3. Ketentuan Resmi & Spesifikasi Tarif */}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, CheckCircle2, Info, ShieldCheck, Sparkles } from 'lucide-react';
 import SavingsApplicationModal from '../components/banking/SavingsApplicationModal';
+import Reveal from '../components/ui/Reveal';
 import { EXTERNAL_APPLICATION_FORMS } from '../data/externalLinks';
 import {
   SAVINGS_CATEGORIES,
@@ -22,9 +23,9 @@ export default function SavingsCatalogPage() {
     <div className="bg-sagi-cream">
       {/* 1. Hero Header */}
       <section className="border-b border-sagi-border bg-gradient-to-b from-sagi-cream-soft to-sagi-cream">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 text-center">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 text-center animate-sagi-fade-up">
           <div className="inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800">
-            <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
+            <span className="h-2 w-2 rounded-full bg-sagi-gold-500 animate-sagi-pulse-soft" />
             Katalog Produk Simpanan
           </div>
 
@@ -78,15 +79,15 @@ export default function SavingsCatalogPage() {
 
       {/* 2. Product Grid (2x2 on desktop matching Produk Simpanan.png) */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div key={activeCategory} className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-sagi-fade-up">
           {filteredProducts.map((product) => (
             <article
               key={product.slug}
               className={[
-                'flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-8 shadow-sagi-card transition-shadow hover:shadow-sagi-elevated',
+                'sagi-card-interactive flex flex-col justify-between rounded-3xl bg-white p-6 sm:p-8 shadow-sagi-card',
                 product.isFeatured
                   ? 'border-2 border-sagi-brown-900'
-                  : 'border border-sagi-border',
+                  : 'border border-sagi-border hover:border-sagi-brown-900/35',
               ].join(' ')}
             >
               <div>
@@ -204,6 +205,7 @@ export default function SavingsCatalogPage() {
 
       {/* 3. Tabel Perbandingan Ringkas Produk Simpanan */}
       <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-16">
+        <Reveal>
         <div className="text-center max-w-2xl mx-auto mb-8">
           <span className="inline-block rounded-full bg-sagi-gold-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-sagi-gold-600 mb-2">
             Transparansi Ketentuan Produk
@@ -276,6 +278,7 @@ export default function SavingsCatalogPage() {
             di atas disajikan secara transparan sebagai panduan bagi calon nasabah BANK SAGI.
           </p>
         </div>
+        </Reveal>
       </section>
 
       <SavingsApplicationModal

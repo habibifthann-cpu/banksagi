@@ -16,6 +16,8 @@ import QrisForm from '../components/digital/QrisForm';
 import TopUpForm from '../components/digital/TopUpForm';
 import TransactionHistory from '../components/digital/TransactionHistory';
 import TransferForm from '../components/digital/TransferForm';
+import AnimatedNumber from '../components/ui/AnimatedNumber';
+import { useToast } from '../components/ui/ToastProvider';
 import { executeDigitalTransaction } from '../utils/digitalTransactionEngine';
 import { formatRupiah } from '../utils/formatters';
 import { loadDigitalState, resetDigitalState, saveDigitalState } from '../utils/storage';
@@ -52,6 +54,7 @@ export default function DigitalServicesPage() {
   const [activeMode, setActiveMode] = useState('transfer');
   const [hideBalance, setHideBalance] = useState(false);
   const [helpTopic, setHelpTopic] = useState(null);
+  const { showToast } = useToast();
 
   useEffect(() => {
     saveDigitalState(digitalState);
@@ -64,16 +67,21 @@ export default function DigitalServicesPage() {
   const remainingQuota = Math.max(0, activeAccount.biFastLimit - activeAccount.biFastUsed);
 
   function handleAccountSwitch(accountId) {
+    const nextAcc = digitalState.accounts.find((acc) => acc.id === accountId);
     setDigitalState((prev) => ({
       ...prev,
       activeAccountId: accountId,
     }));
+    if (nextAcc) {
+      showToast(`Beralih ke rekening ${nextAcc.productName} (${nextAcc.accountNumber}).`, 'info');
+    }
   }
 
   function handleExecuteTransaction(payload) {
     const result = executeDigitalTransaction(digitalState, payload);
     if (result.ok) {
       setDigitalState(result.nextState);
+      showToast('Transaksi berhasil diproses dan tercatat di riwayat mutasi.');
     }
     return result;
   }
@@ -83,6 +91,7 @@ export default function DigitalServicesPage() {
       ...prev,
       notifications: prev.notifications.map((n) => ({ ...n, read: true })),
     }));
+    showToast('Semua notifikasi telah ditandai dibaca.', 'info');
   }
 
   function handleResetSimulation() {
@@ -92,6 +101,7 @@ export default function DigitalServicesPage() {
     if (!confirmed) return;
     const fresh = resetDigitalState();
     setDigitalState(fresh);
+    showToast('Data simulasi rekening telah diatur ulang ke kondisi awal.', 'info');
   }
 
   return (
@@ -137,7 +147,11 @@ export default function DigitalServicesPage() {
                   </button>
                 </div>
                 <p className="mt-1 text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">
-                  {hideBalance ? 'Rp •••••••••' : formatRupiah(activeAccount.balance)}
+                  {hideBalance ? (
+                    'Rp •••••••••'
+                  ) : (
+                    <AnimatedNumber value={activeAccount.balance} formatter={formatRupiah} duration={500} />
+                  )}
                 </p>
               </div>
             </div>
@@ -164,7 +178,7 @@ export default function DigitalServicesPage() {
                   type="button"
                   onClick={() => setActiveMode(mode.id)}
                   className={[
-                    'flex flex-col justify-between rounded-2xl p-5 text-left transition-all cursor-pointer shadow-sagi-card',
+                    'sagi-card-interactive sagi-btn-press flex flex-col justify-between rounded-2xl p-5 text-left cursor-pointer shadow-sagi-card',
                     active
                       ? 'bg-white border-2 border-sagi-brown-900'
                       : 'bg-white/90 border border-sagi-border hover:border-sagi-brown-900/40',
@@ -191,7 +205,10 @@ export default function DigitalServicesPage() {
         {/* 2. Middle Row: Active Form + Notifications & Help Sidebar */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Active Transaction Form */}
-          <div className="lg:col-span-8 rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card">
+          <div
+            key={`${activeAccount.id}-${activeMode}`}
+            className="animate-sagi-fade-up lg:col-span-8 rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card"
+          >
             {activeMode === 'transfer' && (
               <TransferForm
                 key={activeAccount.id}
@@ -247,7 +264,7 @@ export default function DigitalServicesPage() {
                     <span
                       className={[
                         'mt-1.5 h-2 w-2 rounded-full shrink-0',
-                        n.read ? 'bg-sagi-sand-dark' : 'bg-sagi-gold-500',
+                        n.read ? 'bg-sagi-sand-dark' : 'bg-sagi-gold-500 animate-sagi-pulse-soft',
                       ].join(' ')}
                     />
                     <div>
@@ -287,7 +304,7 @@ export default function DigitalServicesPage() {
                   <span>&rarr;</span>
                 </button>
                 {helpTopic === 'kas' && (
-                  <p className="rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
+                  <p className="animate-sagi-fade-up rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
                     Gunakan pilihan kategori <strong>Operasional Usaha</strong> atau{' '}
                     <strong>Pribadi</strong> pada setiap transaksi agar mutasi tercatat terpisah di
                     tabel riwayat.
@@ -305,7 +322,7 @@ export default function DigitalServicesPage() {
                   <span>&rarr;</span>
                 </button>
                 {helpTopic === 'bifast' && (
-                  <p className="rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
+                  <p className="animate-sagi-fade-up rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
                     SAGI Simpan Usaha mendapat 20× kuota gratis BI-FAST per bulan, sedangkan SAGI
                     Simpan mendapat 10× kuota gratis per bulan.
                   </p>

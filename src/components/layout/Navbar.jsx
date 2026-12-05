@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -31,6 +31,32 @@ export default function Navbar() {
   const [selectedCategory, setSelectedCategory] = useState(null); // null | 'simpanan' | 'kredit'
   const [savingsModalSlug, setSavingsModalSlug] = useState(null);
   const [creditModalSlug, setCreditModalSlug] = useState(null);
+  const notifContainerRef = useRef(null);
+
+  useEffect(() => {
+    function handleKeyDown(e) {
+      if (e.key === 'Escape') {
+        setNotifOpen(false);
+        setMobileMenuOpen(false);
+        if (selectorOpen) {
+          closeSelector();
+        }
+      }
+    }
+
+    function handleClickOutside(e) {
+      if (notifOpen && notifContainerRef.current && !notifContainerRef.current.contains(e.target)) {
+        setNotifOpen(false);
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [notifOpen, selectorOpen]);
 
   function openSelector() {
     setSelectedCategory(null);
@@ -89,19 +115,20 @@ export default function Navbar() {
           {/* Right Actions */}
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Notification Bell */}
-            <div className="relative">
+            <div ref={notifContainerRef} className="relative">
               <button
                 type="button"
                 onClick={() => setNotifOpen((prev) => !prev)}
                 aria-label="Notifikasi"
-                className="relative p-2 rounded-lg text-sagi-sand-dark/85 hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
+                aria-expanded={notifOpen}
+                className="relative p-2 rounded-lg text-sagi-sand-dark/85 hover:text-white hover:bg-white/10 transition-colors cursor-pointer sagi-btn-press"
               >
                 <Bell className="h-5 w-5" />
-                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-sagi-gold-400" />
+                <span className="absolute top-1.5 right-1.5 h-2 w-2 rounded-full bg-sagi-gold-400 animate-sagi-pulse-soft" />
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-72 rounded-xl bg-white text-sagi-brown-900 shadow-sagi-elevated border border-sagi-border p-4 z-50">
+                <div className="animate-sagi-scale-in absolute right-0 mt-2 w-72 rounded-xl bg-white text-sagi-brown-900 shadow-sagi-elevated border border-sagi-border p-4 z-50">
                   <div className="flex items-center justify-between mb-2">
                     <span className="text-xs font-bold uppercase tracking-wider text-sagi-brown-600">
                       Notifikasi Rekening
@@ -132,7 +159,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={openSelector}
-              className="hidden sm:inline-flex items-center justify-center bg-sagi-gold-500 hover:bg-sagi-gold-400 text-sagi-brown-950 font-semibold text-sm px-4 py-2 rounded-lg transition-colors cursor-pointer"
+              className="hidden sm:inline-flex items-center justify-center bg-sagi-gold-500 hover:bg-sagi-gold-400 text-sagi-brown-950 font-semibold text-sm px-4 py-2 rounded-lg transition-colors cursor-pointer sagi-btn-press"
             >
               Buka Rekening
             </button>
@@ -152,7 +179,7 @@ export default function Navbar() {
 
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-white/10 bg-sagi-brown-950 px-4 py-4 space-y-2">
+          <div className="animate-sagi-fade-up md:hidden border-t border-white/10 bg-sagi-brown-950 px-4 py-4 space-y-2">
             <nav aria-label="Navigasi Mobile" className="space-y-1">
               {NAV_ITEMS.map((item) => (
                 <NavLink
@@ -185,12 +212,15 @@ export default function Navbar() {
       {/* 2-Step Category & Product Selector Modal */}
       {selectorOpen && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4 overflow-y-auto"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeSelector();
+          }}
+          className="animate-sagi-fade-in fixed inset-0 z-50 flex items-center justify-center bg-black/55 backdrop-blur-[2px] p-4 overflow-y-auto"
           role="dialog"
           aria-modal="true"
           aria-labelledby="navbar-selector-title"
         >
-          <div className="my-8 w-full max-w-lg rounded-3xl bg-white border border-sagi-border shadow-sagi-elevated overflow-hidden">
+          <div className="animate-sagi-scale-in my-8 w-full max-w-lg rounded-3xl bg-white border border-sagi-border shadow-sagi-elevated overflow-hidden">
             <div className="bg-sagi-brown-950 text-white px-6 py-5 flex items-start justify-between gap-4">
               <div>
                 <span className="inline-block rounded-full bg-sagi-gold-500/20 border border-sagi-gold-400/30 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sagi-gold-400">
