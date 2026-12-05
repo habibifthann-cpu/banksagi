@@ -1,4 +1,4 @@
-import { ArrowLeft, CheckCircle2, Info, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Info, ShieldCheck, X } from 'lucide-react';
 import { formatRupiah } from '../../utils/formatters';
 
 export default function TransactionConfirmCard({
@@ -6,8 +6,10 @@ export default function TransactionConfirmCard({
   rows = [],
   amount,
   adminFee = 0,
+  notice = '',
   isSubmitting = false,
   onBack,
+  onCancel,
   onConfirm,
 }) {
   const total = (Number(amount) || 0) + (Number(adminFee) || 0);
@@ -52,11 +54,12 @@ export default function TransactionConfirmCard({
       <div className="flex items-start gap-2 text-[11px] text-sagi-brown-600">
         <Info className="h-4 w-4 shrink-0 text-sagi-gold-600 mt-0.5" />
         <span>
-          Pastikan seluruh informasi tujuan dan nominal transaksi sudah benar sebelum melanjutkan.
+          {notice ||
+            'Pastikan seluruh informasi tujuan dan nominal transaksi sudah benar sebelum melanjutkan.'}
         </span>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3">
+      <div className="flex flex-col sm:flex-row gap-2.5">
         <button
           type="button"
           disabled={isSubmitting}
@@ -66,6 +69,17 @@ export default function TransactionConfirmCard({
           <ArrowLeft className="h-4 w-4" />
           Ubah Data
         </button>
+        {onCancel && (
+          <button
+            type="button"
+            disabled={isSubmitting}
+            onClick={onCancel}
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-white hover:bg-sagi-danger-bg text-sagi-danger border border-sagi-danger/30 font-semibold text-sm px-4 py-3 transition-colors cursor-pointer disabled:opacity-50"
+          >
+            <X className="h-4 w-4" />
+            Batalkan
+          </button>
+        )}
         <button
           type="button"
           disabled={isSubmitting}

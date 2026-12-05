@@ -196,6 +196,7 @@ export default function DigitalServicesPage() {
               <TransferForm
                 key={activeAccount.id}
                 activeAccount={activeAccount}
+                accounts={digitalState.accounts}
                 onExecuteTransaction={handleExecuteTransaction}
               />
             )}
