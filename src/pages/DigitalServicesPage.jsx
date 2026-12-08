@@ -143,7 +143,7 @@ export default function DigitalServicesPage() {
                     {hideBalance ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                   </button>
                 </div>
-                <p className="mt-1 text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">
+                <p className="mt-1 text-2xl sm:text-3xl font-extrabold text-white tabular-nums tracking-tight">
                   {hideBalance ? (
                     'Rp •••••••••'
                   ) : (

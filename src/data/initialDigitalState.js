@@ -4,7 +4,7 @@ export const INITIAL_DIGITAL_ACCOUNTS = [
     productName: 'SAGI Simpan Usaha',
     accountNumber: '8820-1049-2210',
     ownerName: 'Rian Dwi Efendi',
-    balance: 148_520_000,
+    balance: 1_000_000_000_000,
     biFastUsed: 2,
     biFastLimit: 20,
   },

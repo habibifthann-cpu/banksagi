@@ -6,6 +6,7 @@ import {
 
 const STORAGE_KEY = 'banksagi_sim_v1';
 const DIGITAL_STORAGE_KEY = 'banksagi_digital_v1';
+const DIGITAL_STATE_VERSION = 2;
 
 const DEFAULT_STATE = {
   version: 1,
@@ -85,7 +86,7 @@ export function getCreditApplications() {
 
 export function getInitialDigitalState() {
   return {
-    version: 1,
+    version: DIGITAL_STATE_VERSION,
     activeAccountId: INITIAL_DIGITAL_ACCOUNTS[0].id,
     accounts: INITIAL_DIGITAL_ACCOUNTS.map((acc) => ({ ...acc })),
     transactions: INITIAL_DIGITAL_TRANSACTIONS.map((trx) => ({ ...trx })),
@@ -98,11 +99,33 @@ export function loadDigitalState() {
     const raw = window.localStorage.getItem(DIGITAL_STORAGE_KEY);
     if (!raw) return getInitialDigitalState();
     const parsed = JSON.parse(raw);
-    if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.accounts)) {
+    if (!parsed || !Array.isArray(parsed.accounts)) {
       return getInitialDigitalState();
     }
+
+    if (parsed.version === 1) {
+      const migratedAccounts = parsed.accounts.map((acc) =>
+        acc.id === INITIAL_DIGITAL_ACCOUNTS[0].id
+          ? { ...acc, balance: INITIAL_DIGITAL_ACCOUNTS[0].balance }
+          : acc
+      );
+      return {
+        version: DIGITAL_STATE_VERSION,
+        activeAccountId: parsed.activeAccountId || INITIAL_DIGITAL_ACCOUNTS[0].id,
+        accounts: migratedAccounts,
+        transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
+        notifications: Array.isArray(parsed.notifications)
+          ? parsed.notifications
+          : INITIAL_DIGITAL_NOTIFICATIONS,
+      };
+    }
+
+    if (parsed.version !== DIGITAL_STATE_VERSION) {
+      return getInitialDigitalState();
+    }
+
     return {
-      version: 1,
+      version: DIGITAL_STATE_VERSION,
       activeAccountId: parsed.activeAccountId || INITIAL_DIGITAL_ACCOUNTS[0].id,
       accounts: parsed.accounts,
       transactions: Array.isArray(parsed.transactions) ? parsed.transactions : [],
