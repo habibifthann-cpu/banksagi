@@ -2,9 +2,14 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Eye, EyeOff, RotateCw, TrendingUp, Wifi } from 'lucide-react';
 import logoSagi from '../../assets/bank-sagi-logo.png';
+import { getSavingsProductBySlug } from '../../data/savingsProducts';
+import { DEPOSIT_TENORS } from '../../utils/financeCalculators';
 import { formatRupiah } from '../../utils/formatters';
 import AnimatedNumber from '../ui/AnimatedNumber';
 import TiltCard from '../ui/TiltCard';
+
+const sagiSimpan = getSavingsProductBySlug('sagi-simpan');
+const maxDepositRate = DEPOSIT_TENORS[DEPOSIT_TENORS.length - 1].rateText;
 
 export default function DebitCardShowcase() {
   const [hideBalance, setHideBalance] = useState(false);
@@ -183,7 +188,7 @@ export default function DebitCardShowcase() {
             >
               <p className="text-[11px] text-sagi-brown-600">Tabungan</p>
               <p className="text-xs sm:text-sm font-bold text-sagi-brown-900 tabular-nums">
-                0,25% p.a.
+                {sagiSimpan.rateText} p.a.
               </p>
             </Link>
             <Link
@@ -192,7 +197,7 @@ export default function DebitCardShowcase() {
             >
               <p className="text-[11px] text-sagi-brown-600">Deposito s.d.</p>
               <p className="text-xs sm:text-sm font-bold text-sagi-brown-900 tabular-nums">
-                3,75% p.a.
+                {maxDepositRate} p.a.
               </p>
             </Link>
           </div>

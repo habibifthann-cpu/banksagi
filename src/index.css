@@ -96,6 +96,26 @@
   }
 }
 
+@keyframes sagiSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sagiScanLine {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(148px);
+  }
+}
+
 .animate-sagi-fade-up {
   animation: sagiFadeUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
@@ -110,6 +130,14 @@
 
 .animate-sagi-pulse-soft {
   animation: sagiPulseSoft 2.8s ease-in-out infinite;
+}
+
+.animate-sagi-slide-up {
+  animation: sagiSlideUp 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-sagi-scan-line {
+  animation: sagiScanLine 2.4s ease-in-out infinite;
 }
 
 /* Tactile Card & Button Physics */

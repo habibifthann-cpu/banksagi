@@ -66,7 +66,10 @@ export default function TransactionHistory({ transactions, activeAccount }) {
 
   return (
     <>
-      <section className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card space-y-6">
+      <section
+        id="riwayat-transaksi"
+        className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card space-y-6"
+      >
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h2 className="text-xl sm:text-2xl font-extrabold text-sagi-brown-900">

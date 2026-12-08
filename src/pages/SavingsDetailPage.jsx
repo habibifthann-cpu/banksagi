@@ -14,6 +14,10 @@ import { getSavingsProductBySlug } from '../data/savingsProducts';
 import {
   calculateDepositSimulation,
   DEPOSIT_MATURITY_OPTIONS,
+  DEPOSIT_MAX_AMOUNT,
+  DEPOSIT_MIN_AMOUNT,
+  DEPOSIT_STEP_AMOUNT,
+  DEPOSIT_TENORS,
 } from '../utils/financeCalculators';
 import { formatRupiah } from '../utils/formatters';
 
@@ -278,9 +282,13 @@ function SagiDepoDetailView({ product }) {
             <div className="flex items-start gap-2.5 rounded-2xl bg-sagi-cream-soft border border-sagi-border p-4 text-xs text-sagi-brown-600 leading-relaxed">
               <Info className="h-4 w-4 shrink-0 text-sagi-gold-600 mt-0.5" />
               <p>
-                <strong>Catatan Ketentuan:</strong> Tingkat suku bunga deposito (3,00%–3,75% p.a.)
-                dan ketentuan PPh Final 20% berlaku sesuai parameter tenor dan nominal penempatan
-                yang dipilih.
+                <strong>Catatan Ketentuan:</strong> Tingkat suku bunga deposito (
+                {DEPOSIT_TENORS[0].rateText}–{DEPOSIT_TENORS[DEPOSIT_TENORS.length - 1].rateText}{' '}
+                p.a.), penempatan minimum {formatRupiah(DEPOSIT_MIN_AMOUNT)} (kelipatan{' '}
+                {formatRupiah(DEPOSIT_STEP_AMOUNT)}, maks. kalkulator{' '}
+                {formatRupiah(DEPOSIT_MAX_AMOUNT)}), penalti pencairan sebelum jatuh tempo 1% dari
+                pokok + penyesuaian bunga berjalan, serta ketentuan PPh Final 20% berlaku sesuai
+                parameter yang dipilih.
               </p>
             </div>
           </div>

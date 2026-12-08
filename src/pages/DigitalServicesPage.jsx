@@ -1,8 +1,8 @@
+
 import { useEffect, useState } from 'react';
 import {
   ArrowLeftRight,
   Bell,
-  ChevronRight,
   Eye,
   EyeOff,
   FileText,
@@ -17,11 +17,13 @@ import QrisForm from '../components/digital/QrisForm';
 import TopUpForm from '../components/digital/TopUpForm';
 import TransactionHistory from '../components/digital/TransactionHistory';
 import TransferForm from '../components/digital/TransferForm';
-import AnimatedNumber from '../components/ui/AnimatedNumber';
-import { useToast } from '../components/ui/ToastProvider';
+import { getSavingsProductBySlug } from '../data/savingsProducts';
 import { executeDigitalTransaction } from '../utils/digitalTransactionEngine';
 import { formatRupiah } from '../utils/formatters';
 import { loadDigitalState, resetDigitalState, saveDigitalState } from '../utils/storage';
+
+const sagiSimpanUsaha = getSavingsProductBySlug('sagi-simpan-usaha');
+const sagiSimpan = getSavingsProductBySlug('sagi-simpan');
 
 const SERVICE_MODES = [
   {
@@ -55,7 +57,6 @@ export default function DigitalServicesPage() {
   const [activeMode, setActiveMode] = useState('transfer');
   const [hideBalance, setHideBalance] = useState(false);
   const [helpTopic, setHelpTopic] = useState(null);
-  const { showToast } = useToast();
 
   useEffect(() => {
     saveDigitalState(digitalState);
@@ -78,7 +79,6 @@ export default function DigitalServicesPage() {
     const result = executeDigitalTransaction(digitalState, payload);
     if (result.ok) {
       setDigitalState(result.nextState);
-      showToast('Transaksi berhasil diproses dan tercatat di riwayat mutasi.');
     }
     return result;
   }
@@ -88,7 +88,6 @@ export default function DigitalServicesPage() {
       ...prev,
       notifications: prev.notifications.map((n) => ({ ...n, read: true })),
     }));
-    showToast('Semua notifikasi telah ditandai dibaca.', 'info');
   }
 
   function handleResetSimulation() {
@@ -98,7 +97,6 @@ export default function DigitalServicesPage() {
     if (!confirmed) return;
     const fresh = resetDigitalState();
     setDigitalState(fresh);
-    showToast('Data simulasi rekening telah diatur ulang ke kondisi awal.', 'info');
   }
 
   return (
@@ -143,12 +141,8 @@ export default function DigitalServicesPage() {
                     {hideBalance ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                   </button>
                 </div>
-                <p className="mt-1 text-2xl sm:text-3xl font-extrabold text-white tabular-nums tracking-tight">
-                  {hideBalance ? (
-                    'Rp •••••••••'
-                  ) : (
-                    <AnimatedNumber value={activeAccount.balance} formatter={formatRupiah} duration={500} />
-                  )}
+                <p className="mt-1 text-3xl sm:text-4xl font-extrabold text-white tabular-nums tracking-tight">
+                  {hideBalance ? 'Rp •••••••••' : formatRupiah(activeAccount.balance)}
                 </p>
               </div>
             </div>
@@ -175,7 +169,7 @@ export default function DigitalServicesPage() {
                   type="button"
                   onClick={() => setActiveMode(mode.id)}
                   className={[
-                    'sagi-card-interactive sagi-btn-press flex flex-col justify-between rounded-2xl p-5 text-left cursor-pointer shadow-sagi-card',
+                    'flex flex-col justify-between rounded-2xl p-5 text-left transition-all cursor-pointer shadow-sagi-card',
                     active
                       ? 'bg-white border-2 border-sagi-brown-900'
                       : 'bg-white/90 border border-sagi-border hover:border-sagi-brown-900/40',
@@ -202,10 +196,7 @@ export default function DigitalServicesPage() {
         {/* 2. Middle Row: Active Form + Notifications & Help Sidebar */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Active Transaction Form */}
-          <div
-            key={`${activeAccount.id}-${activeMode}`}
-            className="animate-sagi-fade-up lg:col-span-8 rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card"
-          >
+          <div className="lg:col-span-8 rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card">
             {activeMode === 'transfer' && (
               <TransferForm
                 key={activeAccount.id}
@@ -261,7 +252,7 @@ export default function DigitalServicesPage() {
                     <span
                       className={[
                         'mt-1.5 h-2 w-2 rounded-full shrink-0',
-                        n.read ? 'bg-sagi-sand-dark' : 'bg-sagi-gold-500 animate-sagi-pulse-soft',
+                        n.read ? 'bg-sagi-sand-dark' : 'bg-sagi-gold-500',
                       ].join(' ')}
                     />
                     <div>
@@ -286,56 +277,47 @@ export default function DigitalServicesPage() {
               </p>
 
               <div className="space-y-2">
-                <div>
-                  <button
-                    type="button"
-                    aria-expanded={helpTopic === 'kas'}
-                    onClick={() => setHelpTopic(helpTopic === 'kas' ? null : 'kas')}
-                    className="w-full flex items-center justify-between rounded-xl bg-sagi-cream-soft border border-sagi-border px-3.5 py-2.5 text-xs font-semibold text-sagi-brown-900 hover:bg-sagi-sand/60 transition-colors cursor-pointer text-left"
-                  >
-                    <span>Cara memisahkan kas usaha &amp; pribadi</span>
-                    <ChevronRight
-                      className={[
-                        'h-4 w-4 shrink-0 text-sagi-brown-600 transition-transform duration-200',
-                        helpTopic === 'kas' ? 'rotate-90 text-sagi-gold-600' : '',
-                      ].join(' ')}
-                    />
-                  </button>
-                  <div className="sagi-accordion-content" data-open={helpTopic === 'kas'}>
-                    <div className="sagi-accordion-inner">
-                      <p className="mt-2 rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
-                        Gunakan pilihan kategori <strong>Operasional Usaha</strong> atau{' '}
-                        <strong>Pribadi</strong> pada setiap transaksi agar mutasi tercatat terpisah di
-                        tabel riwayat.
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setHelpTopic(
+                      helpTopic === 'kas'
+                        ? null
+                        : 'kas'
+                    )
+                  }
+                  className="w-full flex items-center justify-between rounded-xl bg-sagi-cream-soft border border-sagi-border px-3.5 py-2.5 text-xs font-semibold text-sagi-brown-900 hover:bg-sagi-sand/60 cursor-pointer text-left"
+                >
+                  <span>Cara memisahkan kas usaha &amp; pribadi</span>
+                  <span>&rarr;</span>
+                </button>
+                {helpTopic === 'kas' && (
+                  <p className="rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
+                    Gunakan pilihan kategori <strong>Operasional Usaha</strong> atau{' '}
+                    <strong>Pribadi</strong> pada setiap transaksi agar mutasi tercatat terpisah di
+                    tabel riwayat.
+                  </p>
+                )}
 
-                <div>
-                  <button
-                    type="button"
-                    aria-expanded={helpTopic === 'bifast'}
-                    onClick={() => setHelpTopic(helpTopic === 'bifast' ? null : 'bifast')}
-                    className="w-full flex items-center justify-between rounded-xl bg-sagi-cream-soft border border-sagi-border px-3.5 py-2.5 text-xs font-semibold text-sagi-brown-900 hover:bg-sagi-sand/60 transition-colors cursor-pointer text-left"
-                  >
-                    <span>Panduan kuota gratis BI-FAST</span>
-                    <ChevronRight
-                      className={[
-                        'h-4 w-4 shrink-0 text-sagi-brown-600 transition-transform duration-200',
-                        helpTopic === 'bifast' ? 'rotate-90 text-sagi-gold-600' : '',
-                      ].join(' ')}
-                    />
-                  </button>
-                  <div className="sagi-accordion-content" data-open={helpTopic === 'bifast'}>
-                    <div className="sagi-accordion-inner">
-                      <p className="mt-2 rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
-                        SAGI Simpan Usaha mendapat 20× kuota gratis BI-FAST per bulan, sedangkan SAGI
-                        Simpan mendapat 10× kuota gratis per bulan.
-                      </p>
-                    </div>
-                  </div>
-                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setHelpTopic(helpTopic === 'bifast' ? null : 'bifast')
+                  }
+                  className="w-full flex items-center justify-between rounded-xl bg-sagi-cream-soft border border-sagi-border px-3.5 py-2.5 text-xs font-semibold text-sagi-brown-900 hover:bg-sagi-sand/60 cursor-pointer text-left"
+                >
+                  <span>Panduan kuota gratis BI-FAST</span>
+                  <span>&rarr;</span>
+                </button>
+                {helpTopic === 'bifast' && (
+                  <p className="rounded-xl bg-sagi-sand/50 p-3 text-[11px] text-sagi-brown-700 leading-relaxed">
+                    {sagiSimpanUsaha.name} mendapat {sagiSimpanUsaha.biFastFreeQuota}× kuota gratis
+                    BI-FAST per bulan, sedangkan {sagiSimpan.name} mendapat{' '}
+                    {sagiSimpan.biFastFreeQuota}× kuota gratis per bulan. Setelah kuota habis, tarif
+                    BI-FAST {formatRupiah(sagiSimpan.biFastPostQuotaFee)}/transaksi dan transfer
+                    antarbank online {formatRupiah(sagiSimpan.onlineTransferFee)}/transaksi.
+                  </p>
+                )}
               </div>
 
               <button

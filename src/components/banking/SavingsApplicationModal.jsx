@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { CheckCircle2, Info, X } from 'lucide-react';
 import { EXTERNAL_APPLICATION_FORMS } from '../../data/externalLinks';
-import { SAVINGS_PRODUCTS } from '../../data/savingsProducts';
+import { getSavingsProductBySlug, SAVINGS_PRODUCTS } from '../../data/savingsProducts';
 import { DEPOSIT_MATURITY_OPTIONS, DEPOSIT_TENORS } from '../../utils/financeCalculators';
 import { formatDateTimeID, formatRupiah } from '../../utils/formatters';
 import { getSavingsApplications, saveSavingsApplication } from '../../utils/storage';
@@ -37,39 +37,36 @@ export default function SavingsApplicationModal({
 
   useEffect(() => {
     if (!isOpen) return;
-    setSelectedSlug(initialSlug || 'sagi-simpan');
+    const resolvedSlug = initialSlug || 'sagi-simpan';
+    const targetProduct = getSavingsProductBySlug(resolvedSlug) || SAVINGS_PRODUCTS[0];
+    setSelectedSlug(resolvedSlug);
     setError('');
     setSubmittedRecord(null);
     setRecentHistory(getSavingsApplications());
 
-    if (depositPreset && initialSlug === 'sagi-depo') {
-      setInitialDeposit(String(depositPreset.principal || 20000000));
+    if (depositPreset && resolvedSlug === 'sagi-depo') {
+      setInitialDeposit(String(depositPreset.principal || 20_000_000));
       setTenorMonths(depositPreset.tenorMonths || 12);
       setMaturityOption(depositPreset.maturityOption || 'aro-plus');
-    } else if (initialSlug === 'sagi-giro' || initialSlug === 'sagi-depo') {
-      setInitialDeposit('1000000');
     } else {
-      setInitialDeposit('100000');
+      setInitialDeposit(String(targetProduct.minInitialDeposit));
     }
   }, [isOpen, initialSlug, depositPreset]);
 
   if (!isOpen) return null;
 
-  const selectedProduct =
-    SAVINGS_PRODUCTS.find((p) => p.slug === selectedSlug) || SAVINGS_PRODUCTS[0];
-  const minAmount =
-    selectedSlug === 'sagi-giro' || selectedSlug === 'sagi-depo' ? 1_000_000 : 100_000;
+  const selectedProduct = getSavingsProductBySlug(selectedSlug) || SAVINGS_PRODUCTS[0];
+  const minAmount = selectedProduct.minInitialDeposit;
   const needsBusinessInfo =
     selectedSlug === 'sagi-simpan-usaha' || selectedSlug === 'sagi-giro';
 
   function handleProductChange(nextSlug) {
+    const nextProduct = getSavingsProductBySlug(nextSlug) || SAVINGS_PRODUCTS[0];
     setSelectedSlug(nextSlug);
     setError('');
     setSubmittedRecord(null);
-    if (nextSlug === 'sagi-giro' || nextSlug === 'sagi-depo') {
-      if (Number(initialDeposit) < 1_000_000) setInitialDeposit('1000000');
-    } else if (Number(initialDeposit) < 100_000) {
-      setInitialDeposit('100000');
+    if (Number(initialDeposit) < nextProduct.minInitialDeposit) {
+      setInitialDeposit(String(nextProduct.minInitialDeposit));
     }
   }
 

@@ -3,6 +3,7 @@ import {
   DEPOSIT_MATURITY_OPTIONS,
   DEPOSIT_MAX_AMOUNT,
   DEPOSIT_MIN_AMOUNT,
+  DEPOSIT_STEP_AMOUNT,
   DEPOSIT_TENORS,
 } from '../../utils/financeCalculators';
 import { formatNumberID, formatRupiah } from '../../utils/formatters';
@@ -10,10 +11,11 @@ import AnimatedNumber from '../ui/AnimatedNumber';
 
 const PRESET_AMOUNTS = [
   { label: 'Rp 5 Jt', value: 5_000_000 },
-  { label: 'Rp 10 Jt', value: 10_000_000 },
   { label: 'Rp 20 Jt', value: 20_000_000 },
-  { label: 'Rp 50 Jt', value: 50_000_000 },
   { label: 'Rp 100 Jt', value: 100_000_000 },
+  { label: 'Rp 250 Jt', value: 250_000_000 },
+  { label: 'Rp 500 Jt', value: 500_000_000 },
+  { label: 'Rp 1 M', value: 1_000_000_000 },
 ];
 
 export default function DepositCalculator({
@@ -36,7 +38,7 @@ export default function DepositCalculator({
     DEPOSIT_MATURITY_OPTIONS.find((opt) => opt.id === maturityOption) ?? DEPOSIT_MATURITY_OPTIONS[1];
 
   function handleNumericInputChange(e) {
-    const digitsOnly = e.target.value.replace(/\D/g, '');
+    const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 12);
     onPrincipalChange(digitsOnly === '' ? 0 : Number(digitsOnly));
   }
 
@@ -74,7 +76,7 @@ export default function DepositCalculator({
               Nominal Penempatan Dana
             </label>
             <span className="text-[11px] text-sagi-brown-500">
-              Min. Rp 1 Jt • Kelipatan Rp 500rb (maks. slider Rp 100 Jt)
+              Min. Rp 1 Jt • Kelipatan Rp 500rb • Maks. Rp 1 M
             </span>
           </div>
 
@@ -101,7 +103,7 @@ export default function DepositCalculator({
           {!result.isValid && (
             <div className="flex items-center gap-2 text-xs font-semibold text-sagi-danger">
               <AlertCircle className="h-4 w-4 shrink-0" />
-              <span>{result.error} Silakan masukkan nominal minimal Rp 1.000.000.</span>
+              <span>{result.error}</span>
             </div>
           )}
 
@@ -112,7 +114,7 @@ export default function DepositCalculator({
               aria-label="Slider nominal penempatan SAGI Depo"
               min={DEPOSIT_MIN_AMOUNT}
               max={DEPOSIT_MAX_AMOUNT}
-              step={500_000}
+              step={DEPOSIT_STEP_AMOUNT}
               value={sliderValue}
               onChange={(e) => onPrincipalChange(Number(e.target.value))}
               style={{ '--slider-progress': `${sliderProgress}%` }}
@@ -120,8 +122,8 @@ export default function DepositCalculator({
             />
             <div className="mt-1 flex justify-between text-[11px] text-sagi-brown-500 tabular-nums">
               <span>Rp 1 Juta</span>
-              <span>Rp 50 Juta</span>
-              <span>Rp 100 Juta</span>
+              <span>Rp 500 Juta</span>
+              <span>Rp 1 Miliar</span>
             </div>
           </div>
 

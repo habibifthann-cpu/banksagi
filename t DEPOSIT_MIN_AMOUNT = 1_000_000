@@ -1,0 +1,27 @@
+warning: in the working copy of 'package-lock.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'package.json', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/components/digital/QrisForm.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/bankProfile.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/creditProducts.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/data/savingsProducts.js', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/pages/DigitalServicesPage.jsx', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/utils/financeCalculators.js', LF will be replaced by CRLF the next time Git touches it
+ package-lock.json                                  |  313 [32m+++++[m
+ package.json                                       |    2 [32m+[m
+ src/components/banking/CreditCalculator.jsx        |    2 [32m+[m[31m-[m
+ src/components/banking/DebitCardShowcase.jsx       |    9 [32m+[m[31m-[m
+ src/components/banking/DepositCalculator.jsx       |   18 [32m+[m[31m-[m
+ src/components/banking/SavingsApplicationModal.jsx |   27 [32m+[m[31m-[m
+ src/components/banking/SavingsDetailTemplate.jsx   |    3 [32m+[m[31m-[m
+ src/components/digital/QrisForm.jsx                | 1231 [32m+++++++++++++++++[m[31m---[m
+ src/components/digital/TransactionHistory.jsx      |    5 [32m+[m[31m-[m
+ src/data/bankProfile.js                            |  135 [32m++[m[31m-[m
+ src/data/creditProducts.js                         |  444 [32m++++[m[31m---[m
+ src/data/initialDigitalState.js                    |   13 [32m+[m[31m-[m
+ src/data/savingsProducts.js                        |  451 [32m++++[m[31m---[m
+ src/index.css                                      |   28 [32m+[m
+ src/pages/CreditDetailPage.jsx                     |   60 [32m+[m[31m-[m
+ src/pages/DigitalServicesPage.jsx                  |  118 [32m+[m[31m-[m
+ src/pages/SavingsDetailPage.jsx                    |   14 [32m+[m[31m-[m
+ src/utils/financeCalculators.js                    |   30 [32m+[m[31m-[m
+ 18 files changed, 2213 insertions(+), 690 deletions(-)

@@ -42,7 +42,8 @@ function downloadProductSummary(product) {
       'Tanggal | Jenis | Keterangan | Nominal',
       '2025-03-24 | Masuk | Pembayaran Invoice Mitra #INV-204 | +Rp 12.500.000',
       '2025-03-22 | Keluar | Settlement Pemasok Bahan Baku | -Rp 4.800.000',
-      '2025-03-20 | Biaya | Biaya Administrasi Bulanan Giro | -Rp 15.000'
+      '2025-03-20 | Jasa Giro | Kredit Jasa Giro Rekening Usaha (0,25% p.a.) | +Rp 25.000',
+      '2025-03-20 | Biaya | Biaya Administrasi Bulanan Giro | Rp 0'
     );
   }
 

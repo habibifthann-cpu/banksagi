@@ -1,5 +1,6 @@
 export const DEPOSIT_MIN_AMOUNT = 1_000_000;
-export const DEPOSIT_MAX_AMOUNT = 100_000_000;
+export const DEPOSIT_MAX_AMOUNT = 1_000_000_000;
+export const DEPOSIT_STEP_AMOUNT = 500_000;
 export const DEPOSIT_TAX_THRESHOLD = 7_500_000;
 export const DEPOSIT_TAX_RATE = 0.2;
 
@@ -55,12 +56,29 @@ export function calculateDepositSimulation({ principal, tenorMonths, maturityOpt
   const tenorConfig =
     DEPOSIT_TENORS.find((item) => item.months === Number(tenorMonths)) ?? DEPOSIT_TENORS[3];
   const isBelowMinimum = numericPrincipal < DEPOSIT_MIN_AMOUNT;
+  const isAboveMaximum = numericPrincipal > DEPOSIT_MAX_AMOUNT;
+  const isInvalidMultiple = numericPrincipal % DEPOSIT_STEP_AMOUNT !== 0;
   const isTaxable = numericPrincipal > DEPOSIT_TAX_THRESHOLD;
 
+  let validationError = '';
   if (isBelowMinimum) {
+    validationError = `Nominal penempatan minimal Rp ${new Intl.NumberFormat('id-ID').format(
+      DEPOSIT_MIN_AMOUNT
+    )}.`;
+  } else if (isAboveMaximum) {
+    validationError = `Nominal penempatan maksimal Rp ${new Intl.NumberFormat('id-ID').format(
+      DEPOSIT_MAX_AMOUNT
+    )}.`;
+  } else if (isInvalidMultiple) {
+    validationError = `Nominal penempatan harus kelipatan Rp ${new Intl.NumberFormat('id-ID').format(
+      DEPOSIT_STEP_AMOUNT
+    )}.`;
+  }
+
+  if (validationError) {
     return {
       isValid: false,
-      error: `Nominal penempatan minimal Rp 1.000.000.`,
+      error: validationError,
       principal: numericPrincipal,
       tenor: tenorConfig,
       maturityOption,
@@ -131,7 +149,13 @@ export function calculateCreditSimulation({
   allowedTenors = [],
 }) {
   const numericPrincipal = Number(principal) || 0;
-  const numericTenor = Number(tenorMonths) || allowedTenors[0] || 12;
+  const rawTenor = Number(tenorMonths);
+  const numericTenor =
+    allowedTenors.length > 0
+      ? allowedTenors.includes(rawTenor)
+        ? rawTenor
+        : allowedTenors[0]
+      : rawTenor || 12;
 
   if (numericPrincipal < minPlafon) {
     return {

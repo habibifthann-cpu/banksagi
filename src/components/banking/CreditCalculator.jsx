@@ -21,7 +21,7 @@ export default function CreditCalculator({
       : 0;
 
   function handleNumericInputChange(e) {
-    const digitsOnly = e.target.value.replace(/\D/g, '');
+    const digitsOnly = e.target.value.replace(/\D/g, '').slice(0, 12);
     onPrincipalChange(digitsOnly === '' ? 0 : Number(digitsOnly));
   }
 

@@ -1,21 +1,26 @@
+import { getSavingsProductBySlug } from './savingsProducts.js';
+
+const sagiSimpanUsaha = getSavingsProductBySlug('sagi-simpan-usaha');
+const sagiSimpan = getSavingsProductBySlug('sagi-simpan');
+
 export const INITIAL_DIGITAL_ACCOUNTS = [
   {
     id: 'acc-usaha-01',
-    productName: 'SAGI Simpan Usaha',
+    productName: sagiSimpanUsaha.name,
     accountNumber: '8820-1049-2210',
     ownerName: 'Rian Dwi Efendi',
     balance: 1_000_000_000_000,
     biFastUsed: 2,
-    biFastLimit: 20,
+    biFastLimit: sagiSimpanUsaha.biFastFreeQuota,
   },
   {
     id: 'acc-simpan-02',
-    productName: 'SAGI Simpan',
+    productName: sagiSimpan.name,
     accountNumber: '8810-2204-5519',
     ownerName: 'Rian Dwi Efendi',
     balance: 12_450_000,
     biFastUsed: 0,
-    biFastLimit: 10,
+    biFastLimit: sagiSimpan.biFastFreeQuota,
   },
 ];
 

@@ -196,8 +196,8 @@ export default function CreditDetailPage() {
           </article>
           </Reveal>
 
-          {/* Right: Persyaratan Pengajuan Simulasi */}
-          <Reveal delay={100} className="lg:col-span-6">
+          {/* Right: Persyaratan Pengajuan & Dokumen */}
+          <Reveal delay={100} className="lg:col-span-6 space-y-6">
           <article className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card space-y-5">
             <div className="flex items-start justify-between gap-3">
               <div>
@@ -231,7 +231,63 @@ export default function CreditDetailPage() {
                 </li>
               ))}
             </ol>
+
+            {product.documents && product.documents.length > 0 && (
+              <div className="pt-4 border-t border-sagi-border space-y-2.5">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-sagi-brown-700">
+                  Dokumen yang Diperlukan
+                </p>
+                <ul className="space-y-2">
+                  {product.documents.map((doc) => (
+                    <li
+                      key={doc}
+                      className="flex items-start gap-2 text-xs text-sagi-brown-700"
+                    >
+                      <CheckCircle2 className="h-4 w-4 shrink-0 text-sagi-gold-600 mt-0.5" />
+                      <span>{doc}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
           </article>
+
+          {product.feeRows && product.feeRows.length > 0 && (
+            <article className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 shadow-sagi-card space-y-4">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h2 className="text-lg sm:text-xl font-extrabold text-sagi-brown-900">
+                    Ketentuan Biaya, Denda &amp; Agunan
+                  </h2>
+                  <p className="mt-1 text-xs text-sagi-brown-600">
+                    Rincian tarif transparan fasilitas {product.name}
+                  </p>
+                </div>
+                <span className="shrink-0 rounded-full bg-sagi-gold-100 px-3 py-1 text-[10px] font-bold uppercase text-sagi-gold-600">
+                  {product.code}
+                </span>
+              </div>
+
+              <dl className="divide-y divide-sagi-border text-xs sm:text-sm">
+                {product.feeRows.map((row) => (
+                  <div
+                    key={row.label}
+                    className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-1 sm:gap-4"
+                  >
+                    <dt className="text-sagi-brown-600">{row.label}</dt>
+                    <dd
+                      className={[
+                        'sm:text-right font-semibold tabular-nums',
+                        row.highlight ? 'text-sagi-gold-600 font-bold' : 'text-sagi-brown-900',
+                      ].join(' ')}
+                    >
+                      {row.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </article>
+          )}
           </Reveal>
         </div>
       </section>

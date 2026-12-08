@@ -1,3 +1,20 @@
+import { getCreditProductBySlug } from './creditProducts.js';
+import { getSavingsProductBySlug } from './savingsProducts.js';
+import { DEPOSIT_TENORS } from '../utils/financeCalculators.js';
+
+const sagiSimpan = getSavingsProductBySlug('sagi-simpan');
+const sagiSimpanUsaha = getSavingsProductBySlug('sagi-simpan-usaha');
+const sagiGiro = getSavingsProductBySlug('sagi-giro');
+const sagiDepo = getSavingsProductBySlug('sagi-depo');
+
+const sagiPersonal = getCreditProductBySlug('sagi-personal');
+const sagiModal = getCreditProductBySlug('sagi-modal');
+const sagiMultiguna = getCreditProductBySlug('sagi-multiguna');
+const sagiGrow = getCreditProductBySlug('sagi-grow');
+
+const maxDepositRate = DEPOSIT_TENORS[DEPOSIT_TENORS.length - 1].rateText;
+const depositTenorSummary = `${DEPOSIT_TENORS.map((t) => t.months).join(', ')} Bulan`;
+
 export const BANK_IDENTITY = {
   brandName: 'BANK SAGI',
   legalName: 'PT Bank Sahabat Sinergi Digital',
@@ -12,7 +29,7 @@ export const BANK_IDENTITY = {
 export const HERO_HIGHLIGHTS = [
   'Bebas Biaya Admin Tabungan Usaha',
   'Transparansi Biaya Mutlak',
-  'Suku Bunga Deposito s.d. 3,75% p.a.',
+  `Suku Bunga Deposito s.d. ${maxDepositRate} p.a.`,
 ];
 
 export const HOME_PHILOSOPHY_CARDS = [
@@ -91,57 +108,57 @@ export const ECOSYSTEM_SERVICES = [
 
 export const HOME_SAVINGS_PREVIEW = [
   {
-    slug: 'sagi-simpan',
+    slug: sagiSimpan.slug,
     categoryLabel: 'Tabungan Perorangan',
-    name: 'SAGI Simpan',
-    description: 'Tabungan personal fleksibel untuk kebutuhan dan transaksi harian.',
+    name: sagiSimpan.name,
+    description: 'Tabungan perorangan fleksibel untuk kebutuhan dan transaksi harian.',
     metrics: [
-      { label: 'Setoran Awal:', value: 'Rp 100.000' },
-      { label: 'Suku Bunga:', value: '0,25% p.a.' },
-      { label: 'Biaya Admin:', value: 'Rp 0 (Gratis)' },
+      { label: 'Setoran Awal:', value: sagiSimpan.heroMetrics[0].value },
+      { label: 'Suku Bunga:', value: `${sagiSimpan.rateText} p.a.` },
+      { label: 'Biaya Admin:', value: `${sagiSimpan.heroMetrics[3].value} / bln` },
     ],
     facilityLabel: 'Fasilitas Utama:',
-    facilityText: 'Gratis BI-FAST 10× / bln, Kartu Debit GPN',
+    facilityText: `Gratis BI-FAST ${sagiSimpan.biFastFreeQuota}× / bln, Dashboard Web`,
     highlighted: false,
   },
   {
-    slug: 'sagi-simpan-usaha',
+    slug: sagiSimpanUsaha.slug,
     badgeTop: 'UNGGULAN UMKM',
-    categoryLabel: 'Tabungan Bisnis Mikro',
-    name: 'SAGI Simpan Usaha',
-    description: 'Dikhususkan untuk memisahkan perputaran dana operasional dagang.',
+    categoryLabel: 'Tabungan Usaha',
+    name: sagiSimpanUsaha.name,
+    description: 'Tabungan usaha khusus pelaku usaha mikro dan kecil agar kas tetap rapi.',
     metrics: [
-      { label: 'Setoran Awal:', value: 'Rp 100.000' },
-      { label: 'Suku Bunga:', value: '0,25% p.a.' },
-      { label: 'Biaya Admin:', value: 'Rp 0 (Gratis)' },
+      { label: 'Setoran Awal:', value: sagiSimpanUsaha.heroMetrics[0].value },
+      { label: 'Suku Bunga:', value: `${sagiSimpanUsaha.rateText} p.a.` },
+      { label: 'Biaya Admin:', value: `${sagiSimpanUsaha.heroMetrics[3].value} (Gratis)` },
     ],
     facilityLabel: 'Fasilitas Utama:',
-    facilityText: 'Gratis BI-FAST 20× / bln, Integrasi Pembukuan',
+    facilityText: `Gratis BI-FAST ${sagiSimpanUsaha.biFastFreeQuota}× / bln, Kategori Pengeluaran`,
     highlighted: true,
   },
   {
-    slug: 'sagi-giro',
-    categoryLabel: 'Giro Usaha / Korporasi',
-    name: 'SAGI Giro',
-    description: 'Solusi lalu lintas transaksi bisnis dengan instrumen warkat resmi.',
+    slug: sagiGiro.slug,
+    categoryLabel: 'Rekening Giro Usaha',
+    name: sagiGiro.name,
+    description: 'Rekening giro usaha bebas biaya admin dengan e-statement & laporan bulanan.',
     metrics: [
-      { label: 'Setoran Awal:', value: 'Rp 1.000.000' },
-      { label: 'Jasa Giro:', value: '0,25% p.a.' },
-      { label: 'Biaya Admin:', value: 'Rp 15.000 / bln' },
+      { label: 'Setoran Awal:', value: sagiGiro.heroMetrics[0].value },
+      { label: 'Bunga Giro:', value: `${sagiGiro.rateText} p.a.` },
+      { label: 'Biaya Admin:', value: `${sagiGiro.heroMetrics[3].value} / bln` },
     ],
     facilityLabel: 'Fasilitas Utama:',
-    facilityText: 'E-Rekening Koran, Akses Cek & Bilyet Giro',
+    facilityText: 'E-Statement, Instruksi Usaha & Verifikasi Cabang',
     highlighted: false,
   },
   {
-    slug: 'sagi-depo',
+    slug: sagiDepo.slug,
     categoryLabel: 'Deposito Berjangka',
-    name: 'SAGI Depo',
-    description: 'Penempatan berjangka dengan suku bunga optimal dan fleksibel.',
+    name: sagiDepo.name,
+    description: 'Penempatan berjangka mulai Rp1 juta (kelipatan Rp500 ribu) tanpa biaya admin.',
     metrics: [
-      { label: 'Penempatan Min:', value: 'Rp 1.000.000' },
-      { label: 'Suku Bunga:', value: '3,00% – 3,75% p.a.' },
-      { label: 'Pilihan Tenor:', value: '1, 3, 6, 12 Bulan' },
+      { label: 'Penempatan Min:', value: sagiDepo.heroMetrics[0].value },
+      { label: 'Suku Bunga:', value: `${sagiDepo.rateText} p.a.` },
+      { label: 'Pilihan Tenor:', value: depositTenorSummary },
     ],
     facilityLabel: 'Opsi Perpanjangan:',
     facilityText: 'ARO, ARO Plus, Non-ARO',
@@ -151,48 +168,48 @@ export const HOME_SAVINGS_PREVIEW = [
 
 export const HOME_CREDIT_PREVIEW = [
   {
-    slug: 'sagi-personal',
+    slug: sagiPersonal.slug,
     categoryLabel: 'Kredit Konsumtif',
-    name: 'SAGI Personal',
-    description: 'Pembiayaan kebutuhan personal bagi individu dengan penghasilan tetap.',
-    plafon: 'Rp 5 – 30 Jt',
-    tenor: '6, 12, 24 Bln',
-    rate: '1,25% / bln (Flat)',
-    target: 'Karyawan & ASN berpenghasilan tetap',
+    name: sagiPersonal.name,
+    description: 'Pembiayaan konsumtif tanpa agunan bagi individu berpenghasilan tetap.',
+    plafon: sagiPersonal.plafonRangeLabel,
+    tenor: `${sagiPersonal.tenors.join(', ')} Bln`,
+    rate: `${sagiPersonal.rateLabel} (Flat)`,
+    target: sagiPersonal.targetAudience,
     highlighted: false,
   },
   {
-    slug: 'sagi-modal',
+    slug: sagiModal.slug,
     badgeTop: 'UNGGULAN UMKM',
     categoryLabel: 'Kredit Modal Kerja',
-    name: 'SAGI Modal',
-    description: 'Modal kerja likuid untuk stok barang, bahan baku, dan kas harian UMKM.',
-    plafon: 'Rp 5 – 50 Jt',
-    tenor: '6, 12, 18, 24 Bln',
-    rate: '1,00% / bln (Flat)',
-    target: 'Pelaku UMKM, pedagang & wirausaha',
+    name: sagiModal.name,
+    description: 'Modal kerja UMKM untuk stok barang, bahan baku, dan biaya operasional.',
+    plafon: sagiModal.plafonRangeLabel,
+    tenor: `${sagiModal.tenors.join(', ')} Bln`,
+    rate: `${sagiModal.rateLabel} (Flat)`,
+    target: sagiModal.targetAudience,
     highlighted: true,
   },
   {
-    slug: 'sagi-multiguna',
+    slug: sagiMultiguna.slug,
     categoryLabel: 'Kredit Multiguna',
-    name: 'SAGI Multiguna',
-    description: 'Pembiayaan plafon lebih besar untuk renovasi, pendidikan, dan keluarga.',
-    plafon: 'Rp 10 – 75 Jt',
-    tenor: '12, 24, 36 Bln',
-    rate: '1,15% / bln (Flat)',
-    target: 'Individu tetap dengan dukungan agunan',
+    name: sagiMultiguna.name,
+    description: 'Pembiayaan multiguna perorangan untuk renovasi rumah, pendidikan & kesehatan.',
+    plafon: sagiMultiguna.plafonRangeLabel,
+    tenor: `${sagiMultiguna.tenors.join(', ')} Bln`,
+    rate: `${sagiMultiguna.rateLabel} (Flat)`,
+    target: sagiMultiguna.targetAudience,
     highlighted: false,
   },
   {
-    slug: 'sagi-grow',
-    categoryLabel: 'Kredit Investasi',
-    name: 'SAGI Grow',
-    description: 'Pembiayaan jangka menengah untuk ekspansi usaha dan pengadaan alat.',
-    plafon: 'Rp 25 – 100 Jt',
-    tenor: '12, 24, 36 Bln',
-    rate: '0,90% / bln (Flat)',
-    target: 'Usaha berkembang & kemitraan',
+    slug: sagiGrow.slug,
+    categoryLabel: 'Kredit Pengembangan Usaha',
+    name: sagiGrow.name,
+    description: 'Pembiayaan untuk mesin/peralatan, renovasi, kapasitas & ekspansi usaha.',
+    plafon: sagiGrow.plafonRangeLabel,
+    tenor: `${sagiGrow.tenors.join(', ')} Bln`,
+    rate: `${sagiGrow.rateLabel} (Flat)`,
+    target: sagiGrow.targetAudience,
     highlighted: false,
   },
 ];
