@@ -264,7 +264,7 @@ export default function CreditDetailPage() {
                   </p>
                 </div>
                 <span className="shrink-0 rounded-full bg-sagi-gold-100 px-3 py-1 text-[10px] font-bold uppercase text-sagi-gold-600">
-                  {product.code}
+                  Ketentuan Resmi
                 </span>
               </div>
 

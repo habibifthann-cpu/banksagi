@@ -208,7 +208,7 @@ export default function SavingsApplicationModal({
                   {SAVINGS_PRODUCTS.filter((item) => !EXTERNAL_APPLICATION_FORMS[item.slug]).map(
                     (item) => (
                       <option key={item.slug} value={item.slug}>
-                        {item.name} ({item.code})
+                        {item.name}
                       </option>
                     )
                   )}

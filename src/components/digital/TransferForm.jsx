@@ -86,7 +86,6 @@ export default function TransferForm({
   const [accountNumber, setAccountNumber] = useState('8270-4921-00');
   const [recipientName, setRecipientName] = useState('Supplier Biji Kopi Lahat');
   const [amount, setAmount] = useState(3_500_000);
-  const [category, setCategory] = useState(defaultCategory);
   const [note, setNote] = useState('');
   const [step, setStep] = useState('form'); // form | confirm | success
   const [error, setError] = useState('');
@@ -208,7 +207,7 @@ export default function TransferForm({
         serviceType: selectedMethod.serviceType,
         filterGroup: 'transfer',
         description: `${recipientName.trim()} (${selectedBank.code} • ${accountNumber.trim()})`,
-        category,
+        category: defaultCategory,
         amount,
         adminFee: selectedMethod.adminFee,
         usesBiFast: methodId === 'bi-fast',
@@ -241,7 +240,6 @@ export default function TransferForm({
     setError('');
     setCancelNotice('');
     setNote('');
-    setCategory(defaultCategory);
     if (!isInternal) {
       setAccountNumber('');
       setRecipientName('');
@@ -259,7 +257,6 @@ export default function TransferForm({
           { label: 'Bank Tujuan', value: selectedBank.name },
           { label: 'Nomor Rekening Tujuan', value: accountNumber.trim() },
           { label: 'Nama Penerima', value: recipientName.trim() },
-          { label: 'Kategori Pencatatan', value: category === 'Usaha' ? 'Operasional Usaha' : 'Pribadi' },
           ...(note.trim() ? [{ label: 'Catatan', value: note.trim() }] : []),
         ]}
         amount={amount}
@@ -298,12 +295,14 @@ export default function TransferForm({
             <dd className="font-mono font-bold text-sagi-brown-900">{lastReceipt.id}</dd>
           </div>
           <div className="py-2.5 flex justify-between gap-3">
-            <dt className="text-sagi-brown-600">Tujuan</dt>
-            <dd className="font-bold text-sagi-brown-900 text-right">{lastReceipt.description}</dd>
+            <dt className="text-sagi-brown-600">Sumber Rekening</dt>
+            <dd className="font-bold text-sagi-brown-900 text-right">
+              {activeAccount.productName} ({activeAccount.accountNumber})
+            </dd>
           </div>
           <div className="py-2.5 flex justify-between gap-3">
-            <dt className="text-sagi-brown-600">Kategori</dt>
-            <dd className="font-semibold text-sagi-brown-900">{lastReceipt.category}</dd>
+            <dt className="text-sagi-brown-600">Tujuan</dt>
+            <dd className="font-bold text-sagi-brown-900 text-right">{lastReceipt.description}</dd>
           </div>
           <div className="py-2.5 flex justify-between gap-3">
             <dt className="text-sagi-brown-600">Nominal Transfer</dt>
@@ -481,61 +480,32 @@ export default function TransferForm({
         />
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-        <div>
-          <label className="block text-xs font-bold text-sagi-brown-800 mb-1.5">
-            Nominal Transfer *
-          </label>
-          <div className="flex items-center gap-2 rounded-xl border border-sagi-border bg-sagi-cream-soft px-3.5 py-2.5 focus-within:ring-2 focus-within:ring-sagi-gold-500">
-            <span className="text-sm font-extrabold text-sagi-gold-600">Rp</span>
-            <input
-              type="text"
-              inputMode="numeric"
-              value={amount === 0 ? '' : formatNumberID(amount)}
-              onChange={handleAmountChange}
-              placeholder="0"
-              className="w-full bg-transparent text-base font-extrabold text-sagi-brown-900 tabular-nums focus:outline-none"
-            />
-          </div>
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {QUICK_ADD_AMOUNTS.map((q) => (
-              <button
-                key={q.label}
-                type="button"
-                onClick={() => setAmount((prev) => (Number(prev) || 0) + q.add)}
-                className="rounded-lg bg-sagi-sand/80 hover:bg-sagi-sand border border-sagi-border px-2.5 py-1 text-[11px] font-bold text-sagi-brown-800 cursor-pointer"
-              >
-                {q.label}
-              </button>
-            ))}
-          </div>
+      <div>
+        <label className="block text-xs font-bold text-sagi-brown-800 mb-1.5">
+          Nominal Transfer *
+        </label>
+        <div className="flex items-center gap-2 rounded-xl border border-sagi-border bg-sagi-cream-soft px-3.5 py-2.5 focus-within:ring-2 focus-within:ring-sagi-gold-500">
+          <span className="text-sm font-extrabold text-sagi-gold-600">Rp</span>
+          <input
+            type="text"
+            inputMode="numeric"
+            value={amount === 0 ? '' : formatNumberID(amount)}
+            onChange={handleAmountChange}
+            placeholder="0"
+            className="w-full bg-transparent text-base font-extrabold text-sagi-brown-900 tabular-nums focus:outline-none"
+          />
         </div>
-
-        <div>
-          <p className="text-xs font-bold text-sagi-brown-800 mb-1.5">Kategori Pencatatan SAGI</p>
-          <div className="grid grid-cols-2 gap-2">
-            {[
-              { id: 'Usaha', label: 'Operasional Usaha' },
-              { id: 'Pribadi', label: 'Pribadi' },
-            ].map((cat) => (
-              <button
-                key={cat.id}
-                type="button"
-                onClick={() => setCategory(cat.id)}
-                className={[
-                  'rounded-xl py-2.5 px-3 text-xs font-bold transition-colors cursor-pointer border',
-                  category === cat.id
-                    ? 'bg-sagi-brown-900 text-white border-sagi-brown-900'
-                    : 'bg-sagi-cream-soft text-sagi-brown-800 border-sagi-border hover:bg-sagi-sand/60',
-                ].join(' ')}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-          <p className="mt-1.5 text-[11px] text-sagi-brown-500">
-            Default sesuai rekening aktif ({defaultCategory}).
-          </p>
+        <div className="mt-2 flex flex-wrap gap-1.5">
+          {QUICK_ADD_AMOUNTS.map((q) => (
+            <button
+              key={q.label}
+              type="button"
+              onClick={() => setAmount((prev) => (Number(prev) || 0) + q.add)}
+              className="rounded-lg bg-sagi-sand/80 hover:bg-sagi-sand border border-sagi-border px-2.5 py-1 text-[11px] font-bold text-sagi-brown-800 cursor-pointer"
+            >
+              {q.label}
+            </button>
+          ))}
         </div>
       </div>
 

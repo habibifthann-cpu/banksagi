@@ -27,11 +27,6 @@ export default function Footer() {
             <p className="text-xs sm:text-sm text-sagi-brown-300 leading-relaxed max-w-sm">
               Sahabat sinergi finansial terpercaya Anda. Menghadirkan solusi perbankan transparan, bertanggung jawab, dan membumi untuk kemajuan individu serta pengusaha mikro tanah air.
             </p>
-
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-xs text-sagi-gold-400 font-medium">
-              <span className="h-2 w-2 rounded-full bg-sagi-gold-400" />
-              Standar Tata Kelola &amp; Keamanan Terpadu
-            </div>
           </div>
 
           {/* Navigasi Utama */}
@@ -122,20 +117,9 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Academic Transparency Disclaimer */}
-        <div className="mt-10 rounded-xl border border-white/10 bg-white/[0.04] px-5 py-4 text-center">
-          <p className="text-xs text-sagi-brown-300 leading-relaxed">
-            Informasi dan layanan pada situs BANK SAGI merupakan bagian dari proyek akademik dan
-            tidak merepresentasikan layanan perbankan yang beroperasi secara nyata.
-          </p>
-        </div>
-
         {/* Bottom Copyright */}
-        <div className="mt-8 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-sagi-brown-300">
+        <div className="mt-10 pt-6 border-t border-white/10 flex items-center justify-center sm:justify-start text-xs text-sagi-brown-300">
           <p>&copy; 2025 PT Bank Sahabat Sinergi Digital. Seluruh hak cipta dilindungi.</p>
-          <p className="font-semibold text-sagi-gold-400">
-            Grow Together with SAGI (Sahabat Sinergi)
-          </p>
         </div>
       </div>
     </footer>

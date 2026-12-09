@@ -12,6 +12,8 @@ import {
   Wallet,
   Zap,
 } from 'lucide-react';
+import logoSagi from '../assets/bank-sagi-logo.png';
+import heroUmkmBg from '../assets/hero-umkm-bg.jpg';
 import DebitCardShowcase from '../components/banking/DebitCardShowcase';
 import Reveal from '../components/ui/Reveal';
 import {
@@ -64,22 +66,25 @@ export default function HomePage() {
   return (
     <div className="bg-sagi-cream">
       {/* 1. Hero Section */}
-      <section className="relative overflow-hidden border-b border-sagi-border bg-gradient-to-br from-sagi-cream-soft via-sagi-cream to-sagi-sand/80">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
+      <section className="relative overflow-hidden border-b border-sagi-border bg-sagi-cream-soft">
+        {/* Background Visual UMKM & Brand Gradient Overlay */}
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <img
+            src={heroUmkmBg}
+            alt=""
+            className="h-full w-full object-cover object-center sm:object-right opacity-75 sm:opacity-85"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-sagi-cream-soft/92 via-sagi-cream-soft/75 to-sagi-cream-soft/35 sm:bg-gradient-to-r sm:from-sagi-cream-soft/95 sm:via-sagi-cream-soft/72 sm:to-sagi-cream-soft/15" />
+          <div className="absolute inset-0 bg-gradient-to-t from-sagi-cream via-transparent to-transparent" />
+        </div>
+
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Copy & CTAs */}
             <div
               style={{ transform: `translate3d(0, ${(heroScrollOffset * 0.03).toFixed(1)}px, 0)` }}
               className="lg:col-span-6 space-y-6 will-change-transform"
             >
-              <div
-                style={{ animationDelay: '0ms' }}
-                className="animate-sagi-fade-up inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800"
-              >
-                <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
-                Digital-First, Human-Supported
-              </div>
-
               <h1
                 style={{ animationDelay: '70ms' }}
                 className="animate-sagi-fade-up text-4xl sm:text-5xl lg:text-[54px] font-extrabold tracking-tight text-sagi-brown-900 leading-[1.08]"
@@ -193,6 +198,59 @@ export default function HomePage() {
               );
             })}
           </div>
+
+          {/* Editorial Brand Storytelling CTA: Filosofi SAGI */}
+          <Reveal delay={180} className="mt-8 sm:mt-10">
+            <Link
+              to="/profil-bank"
+              className="group relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-6 rounded-3xl border border-sagi-border bg-gradient-to-br from-sagi-cream-soft via-white to-sagi-sand/70 hover:border-sagi-gold-500/60 p-6 sm:p-8 shadow-sagi-card hover:shadow-sagi-elevated transition-all duration-300"
+            >
+              {/* Subtle Geometric Accents inspired by SAGI Logo */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-14 -top-14 h-48 w-48 rounded-full border border-sagi-gold-500/15 transition-transform duration-700 group-hover:scale-110"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-6 -top-6 h-32 w-32 rounded-full border border-sagi-gold-500/20 transition-transform duration-700 group-hover:scale-125"
+              />
+
+              <div className="relative z-10 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left gap-5 sm:gap-6">
+                {/* Prominent SAGI Emblem */}
+                <div className="relative shrink-0">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 rounded-2xl bg-sagi-gold-400/25 blur-md opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+                  />
+                  <div className="relative flex h-16 w-16 sm:h-18 sm:w-18 items-center justify-center rounded-2xl bg-sagi-brown-950 border border-sagi-gold-400/35 p-3 shadow-lg transition-transform duration-500 group-hover:scale-105 group-hover:rotate-3">
+                    <img
+                      src={logoSagi}
+                      alt="Logo BANK SAGI"
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                </div>
+
+                <div className="space-y-1.5 max-w-xl">
+                  <p className="text-[11px] font-bold uppercase tracking-widest text-sagi-gold-600">
+                    Cerita &amp; Identitas SAGI
+                  </p>
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-sagi-brown-900 tracking-tight">
+                    Kenali Cerita di Balik SAGI
+                  </h3>
+                  <p className="text-xs sm:text-sm text-sagi-brown-600 leading-relaxed">
+                    Setiap langkah memiliki cerita. Temukan filosofi, nilai, dan semangat yang
+                    menjadi dasar BANK SAGI dalam mendampingi individu serta UMKM.
+                  </p>
+                </div>
+              </div>
+
+              <span className="relative z-10 sagi-btn-press shrink-0 inline-flex items-center gap-2 rounded-xl bg-sagi-brown-900 group-hover:bg-sagi-brown-800 text-white font-bold text-xs sm:text-sm px-5 py-3.5 shadow-sagi-card transition-colors">
+                Jelajahi Filosofi SAGI
+                <ArrowRight className="h-4 w-4 text-sagi-gold-400 transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </Link>
+          </Reveal>
         </div>
       </section>
 

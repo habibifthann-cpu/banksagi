@@ -272,7 +272,7 @@ export const SAVINGS_PRODUCTS = [
     slug: 'sagi-giro',
     code: 'SAGI-GIR-03',
     category: 'umkm',
-    categoryBadge: 'REKENING GIRO USAHA • SAGI-GIR-03',
+    categoryBadge: 'REKENING GIRO USAHA',
     name: 'SAGI Giro',
     minInitialDeposit: 1_000_000,
     minBalance: 500_000,

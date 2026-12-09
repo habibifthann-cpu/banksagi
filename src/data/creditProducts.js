@@ -11,7 +11,7 @@ export const CREDIT_PRODUCTS = [
     code: 'SAGI-KRD-01',
     category: 'konsumtif',
     categoryTag: 'KREDIT KONSUMTIF',
-    heroBadge: '01 — KREDIT KONSUMTIF • KODE: SAGI-KRD-01 • TANPA AGUNAN',
+    heroBadge: 'KREDIT KONSUMTIF • TANPA AGUNAN',
     name: 'SAGI Personal',
     catalogDesc:
       'Kredit konsumtif tanpa agunan bagi individu berpenghasilan tetap untuk pendidikan, barang pribadi, dan kebutuhan rumah tangga dengan bunga 1,25% flat/bulan.',
@@ -133,7 +133,7 @@ export const CREDIT_PRODUCTS = [
     code: 'SAGI-KRD-02',
     category: 'produktif',
     categoryTag: 'KREDIT MODAL KERJA UMKM • UNGGULAN',
-    heroBadge: '02 — KREDIT MODAL KERJA UMKM • UNGGULAN • KODE: SAGI-KRD-02',
+    heroBadge: 'KREDIT MODAL KERJA UMKM • UNGGULAN',
     name: 'SAGI Modal',
     catalogDesc:
       'Kredit modal kerja UMKM dengan plafon hingga Rp75 juta dan bunga flat 1,00%/bulan untuk stok barang, bahan baku, perlengkapan, dan biaya operasional.',
@@ -266,7 +266,7 @@ export const CREDIT_PRODUCTS = [
     code: 'SAGI-KRD-03',
     category: 'konsumtif',
     categoryTag: 'KREDIT MULTIGUNA PERORANGAN',
-    heroBadge: '03 — KREDIT MULTIGUNA PERORANGAN • KODE: SAGI-KRD-03 • PLAFON S.D. RP250 JT',
+    heroBadge: 'KREDIT MULTIGUNA PERORANGAN • PLAFON S.D. RP250 JT',
     name: 'SAGI Multiguna',
     catalogDesc:
       'Kredit multiguna perorangan dengan plafon Rp25 juta–Rp250 juta dan bunga flat 1,15%/bulan untuk renovasi rumah, pendidikan, kesehatan, dan kebutuhan besar keluarga.',
@@ -392,7 +392,7 @@ export const CREDIT_PRODUCTS = [
     code: 'SAGI-KRD-04',
     category: 'produktif',
     categoryTag: 'KREDIT PENGEMBANGAN USAHA',
-    heroBadge: '04 — KREDIT PENGEMBANGAN USAHA • KODE: SAGI-KRD-04 • PLAFON S.D. RP300 JT',
+    heroBadge: 'KREDIT PENGEMBANGAN USAHA • PLAFON S.D. RP300 JT',
     name: 'SAGI Grow',
     catalogDesc:
       'Kredit pengembangan usaha berplafon Rp30 juta–Rp300 juta dengan bunga flat terendah 0,90%/bulan untuk mesin/peralatan, renovasi, peningkatan kapasitas, dan ekspansi usaha.',

@@ -21,33 +21,13 @@ export default function DebitCardShowcase() {
   }
 
   return (
-    <div className="relative mx-auto w-full max-w-[520px] lg:max-w-none">
-      {/* Warm architectural studio container matching Homepage.png right hero area */}
-      <div className="relative overflow-hidden rounded-3xl border border-sagi-border bg-gradient-to-br from-[#EFE3D1] via-[#E8D5BC] to-[#D6B892] p-6 sm:p-8 shadow-sagi-elevated min-h-[360px] sm:min-h-[410px] flex flex-col justify-between">
-        {/* Soft decorative warmth arcs */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-20 -right-20 h-64 w-64 rounded-full bg-sagi-gold-400/25 blur-2xl"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 rounded-full bg-sagi-brown-900/15 blur-2xl"
-        />
-
-        {/* Subtle watermark emblem */}
-        <img
-          src={logoSagi}
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute right-6 top-6 h-24 w-24 object-contain opacity-15 select-none"
-        />
-
-        {/* Floating Interactive 3D Flippable Debit Card */}
-        <TiltCard
-          maxTilt={9}
-          baseRotateDeg={-2}
-          className="relative z-10 ml-auto w-full max-w-[360px] rounded-2xl sagi-perspective"
-        >
+    <div className="relative mx-auto w-full max-w-[460px] lg:max-w-none flex flex-col justify-center py-2">
+      {/* Floating Interactive 3D Flippable Debit Card */}
+      <TiltCard
+        maxTilt={9}
+        baseRotateDeg={-2}
+        className="relative z-10 ml-auto w-full max-w-[360px] rounded-2xl sagi-perspective"
+      >
           <div
             onClick={handleFlipCard}
             role="button"
@@ -202,7 +182,6 @@ export default function DebitCardShowcase() {
             </Link>
           </div>
         </div>
-      </div>
     </div>
   );
 }

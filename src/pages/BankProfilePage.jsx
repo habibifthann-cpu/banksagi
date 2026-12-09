@@ -12,6 +12,8 @@ import {
   Users,
 } from 'lucide-react';
 import logoSagi from '../assets/bank-sagi-logo.png';
+import teamIllustration from '../assets/sagi-team-illustration.jpg';
+import umkmSiomayImg from '../assets/sagi-umkm-siomay-batagor.jpg';
 import Reveal from '../components/ui/Reveal';
 import TiltCard from '../components/ui/TiltCard';
 import {
@@ -130,8 +132,50 @@ export default function BankProfilePage() {
         </div>
       </section>
 
-      {/* 2. Cerita Lahirnya & Filosofi + Ringkasan Identitas Bank */}
-      <section className="py-14 sm:py-18">
+      {/* 2A. Awal Inspirasi SAGI: Cerita UMKM Siomay & Batagor */}
+      <section className="pt-14 sm:pt-18 pb-8 sm:pb-10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 lg:p-10 shadow-sagi-card grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+              <figure className="lg:col-span-6 space-y-3">
+                <div className="overflow-hidden rounded-2xl border border-sagi-border bg-sagi-cream-soft">
+                  <img
+                    src={umkmSiomayImg}
+                    alt="Ilustrasi gerobak UMKM siomay dan batagor di lingkungan kampus yang menjadi inspirasi awal BANK SAGI"
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
+                <figcaption className="text-xs text-sagi-brown-600 text-center sm:text-left">
+                  Inspirasi awal BANK SAGI: sosok pedagang siomay dan batagor di lingkungan kampus.
+                </figcaption>
+              </figure>
+
+              <div className="lg:col-span-6 space-y-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-sagi-gold-600">
+                  01 • Awal Inspirasi SAGI
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-sagi-brown-900 tracking-tight leading-snug">
+                  Berawal dari Pedagang Siomay &amp; Batagor di Lingkungan Kampus
+                </h2>
+                <p className="text-sm sm:text-[15px] text-sagi-brown-700 leading-relaxed">
+                  Inspirasi nama dan identitas <strong>BANK SAGI</strong> berawal dari sosok pedagang
+                  siomay dan batagor di lingkungan kampus—sebuah usaha mikro sederhana yang akrab
+                  dengan keseharian mahasiswa serta masyarakat sekitar.
+                </p>
+                <p className="text-sm sm:text-[15px] text-sagi-brown-700 leading-relaxed">
+                  Dari pengamatan nyata terhadap pelaku UMKM seperti pedagang siomay dan batagor
+                  tersebut, lahir kesadaran tentang pentingnya layanan perbankan yang dekat,
+                  transparan, dan membumi agar pelaku usaha kecil dapat menata keuangan harian serta
+                  memisahkan dana usaha dari kebutuhan pribadi sejak awal.
+                </p>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* 2B. Makna & Filosofi Identitas BANK SAGI + Ringkasan Identitas Bank */}
+      <section className="py-6 sm:py-8">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
             {/* Left Storytelling Card */}
@@ -202,6 +246,48 @@ export default function BankProfilePage() {
               </p>
             </aside>
           </div>
+        </div>
+      </section>
+
+      {/* 2C. Proses Terbentuknya Gagasan & Kolaborasi Lima Anggota Kelompok */}
+      <section className="pt-4 sm:pt-6 pb-14 sm:pb-18">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <Reveal>
+            <div className="rounded-3xl bg-white border border-sagi-border p-6 sm:p-8 lg:p-10 shadow-sagi-card grid grid-cols-1 lg:grid-cols-12 gap-7 lg:gap-10 items-center">
+              <div className="lg:col-span-5 space-y-4 order-2 lg:order-1">
+                <p className="text-xs font-bold uppercase tracking-wider text-sagi-gold-600">
+                  03 • Kolaborasi Pembentuk Gagasan
+                </p>
+                <h2 className="text-2xl sm:text-3xl font-extrabold text-sagi-brown-900 tracking-tight leading-snug">
+                  Dibangun Bersama oleh Lima Anggota Kelompok
+                </h2>
+                <p className="text-sm sm:text-[15px] text-sagi-brown-700 leading-relaxed">
+                  Gagasan <strong>BANK SAGI</strong> dirumuskan dan dikembangkan melalui kolaborasi
+                  lima anggota kelompok yang menyatukan perspektif perancangan layanan, edukasi
+                  finansial, serta kebutuhan nyata masyarakat dan pelaku UMKM.
+                </p>
+                <p className="text-sm sm:text-[15px] text-sagi-brown-700 leading-relaxed">
+                  Melalui kerja bersama tersebut, inspirasi sederhana dari lingkungan kampus
+                  diwujudkan menjadi konsep bank digital yang hangat, transparan, dan tetap
+                  menjaga sentuhan pendampingan manusiawi.
+                </p>
+              </div>
+
+              <figure className="lg:col-span-7 space-y-3 order-1 lg:order-2">
+                <div className="overflow-hidden rounded-2xl border border-sagi-border bg-sagi-cream-soft">
+                  <img
+                    src={teamIllustration}
+                    alt="Ilustrasi lima anggota kelompok pembentuk gagasan BANK SAGI"
+                    className="w-full h-auto object-contain"
+                  />
+                </div>
+                <figcaption className="text-xs text-sagi-brown-600 text-center sm:text-right">
+                  Lima anggota kelompok yang berkolaborasi merancang dan membangun gagasan BANK
+                  SAGI.
+                </figcaption>
+              </figure>
+            </div>
+          </Reveal>
         </div>
       </section>
 

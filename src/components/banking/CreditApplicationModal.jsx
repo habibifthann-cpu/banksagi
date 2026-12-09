@@ -52,7 +52,7 @@ export default function CreditApplicationModal({
               Pengajuan Kredit Online
             </span>
             <h2 id="credit-modal-title" className="mt-1 text-lg font-extrabold">
-              {product.name} ({product.code})
+              {product.name}
             </h2>
           </div>
           <button

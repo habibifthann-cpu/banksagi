@@ -28,15 +28,16 @@ const TOPUP_TYPES = [
 ];
 
 export default function TopUpForm({ activeAccount, onExecuteTransaction }) {
+  const autoCategory = activeAccount.productName === 'SAGI Simpan' ? 'Pribadi' : 'Usaha';
   const [topUpType, setTopUpType] = useState('ewallet');
   const [provider, setProvider] = useState('DANA');
   const [targetNumber, setTargetNumber] = useState('081277290011');
   const [amount, setAmount] = useState(100_000);
-  const [category, setCategory] = useState('Usaha');
   const [step, setStep] = useState('form');
   const [error, setError] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [lastReceipt, setLastReceipt] = useState(null);
+  const [idempotencyKey, setIdempotencyKey] = useState('');
 
   const selectedType = TOPUP_TYPES.find((t) => t.id === topUpType) ?? TOPUP_TYPES[0];
 
@@ -69,6 +70,7 @@ export default function TopUpForm({ activeAccount, onExecuteTransaction }) {
       return;
     }
     setError('');
+    setIdempotencyKey(`TOPUP-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`);
     setStep('confirm');
   }
 
@@ -76,12 +78,14 @@ export default function TopUpForm({ activeAccount, onExecuteTransaction }) {
     if (isSubmitting) return;
     setIsSubmitting(true);
     const res = onExecuteTransaction({
+      idempotencyKey,
       serviceType: `Top Up ${selectedType.label}`,
       filterGroup: 'topup',
       description: `Isi ${provider} (${targetNumber.trim()})`,
-      category,
+      category: autoCategory,
       amount,
       adminFee: selectedType.adminFee,
+      note: `Sumber: ${activeAccount.productName}`,
     });
     setIsSubmitting(false);
 
@@ -100,10 +104,13 @@ export default function TopUpForm({ activeAccount, onExecuteTransaction }) {
       <TransactionConfirmCard
         title={`Konfirmasi Top Up ${selectedType.label}`}
         rows={[
+          {
+            label: 'Sumber Rekening',
+            value: `${activeAccount.productName} (${activeAccount.accountNumber})`,
+          },
           { label: 'Jenis Top Up', value: selectedType.label },
           { label: 'Provider', value: provider },
           { label: 'Nomor Tujuan', value: targetNumber.trim() },
-          { label: 'Kategori Pencatatan', value: category === 'Usaha' ? 'Operasional Usaha' : 'Pribadi' },
         ]}
         amount={amount}
         adminFee={selectedType.adminFee}
@@ -126,12 +133,20 @@ export default function TopUpForm({ activeAccount, onExecuteTransaction }) {
             <p className="text-xs text-sagi-brown-700">{lastReceipt.dateLabel}</p>
           </div>
         </div>
-        <p className="text-xs text-sagi-brown-800">
-          Tujuan: <strong>{lastReceipt.description}</strong> • Total:{' '}
-          <strong className="tabular-nums">
-            {formatRupiah(lastReceipt.amount + lastReceipt.adminFee)}
-          </strong>
-        </p>
+        <div className="space-y-1 text-xs text-sagi-brown-800">
+          <p>
+            Sumber Rekening:{' '}
+            <strong>
+              {activeAccount.productName} ({activeAccount.accountNumber})
+            </strong>
+          </p>
+          <p>
+            Tujuan: <strong>{lastReceipt.description}</strong> • Total:{' '}
+            <strong className="tabular-nums">
+              {formatRupiah(lastReceipt.amount + lastReceipt.adminFee)}
+            </strong>
+          </p>
+        </div>
         <button
           type="button"
           onClick={() => setStep('form')}
@@ -238,27 +253,6 @@ export default function TopUpForm({ activeAccount, onExecuteTransaction }) {
               ].join(' ')}
             >
               {formatRupiah(val)}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div>
-        <p className="text-xs font-bold text-sagi-brown-800 mb-1.5">Kategori Pencatatan</p>
-        <div className="grid grid-cols-2 gap-2 max-w-xs">
-          {['Usaha', 'Pribadi'].map((cat) => (
-            <button
-              key={cat}
-              type="button"
-              onClick={() => setCategory(cat)}
-              className={[
-                'rounded-xl py-2 px-3 text-xs font-bold transition-colors cursor-pointer border',
-                category === cat
-                  ? 'bg-sagi-brown-900 text-white border-sagi-brown-900'
-                  : 'bg-sagi-cream-soft text-sagi-brown-800 border-sagi-border',
-              ].join(' ')}
-            >
-              {cat === 'Usaha' ? 'Operasional Usaha' : 'Pribadi'}
             </button>
           ))}
         </div>

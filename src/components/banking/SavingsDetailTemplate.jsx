@@ -19,7 +19,7 @@ import SavingsProductSubNav from './SavingsProductSubNav';
 
 function downloadProductSummary(product) {
   const lines = [
-    `RINGKASAN KETENTUAN PRODUK — ${product.name.toUpperCase()} (${product.code})`,
+    `RINGKASAN KETENTUAN PRODUK — ${product.name.toUpperCase()}`,
     `PT Bank Sahabat Sinergi Digital (BANK SAGI)`,
     '====================================================================',
     '',
@@ -331,7 +331,7 @@ export default function SavingsDetailTemplate({ product, onOpenApplication }) {
                 <p className="text-xs text-sagi-brown-300 mt-0.5">{product.tariffSubtitle}</p>
               </div>
               <span className="rounded-lg bg-sagi-gold-500 px-2.5 py-1 text-[10px] font-extrabold text-sagi-brown-950">
-                {product.code}
+                Ketentuan Resmi
               </span>
             </div>
 

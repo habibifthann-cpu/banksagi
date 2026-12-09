@@ -25,12 +25,7 @@ export default function SavingsCatalogPage() {
       {/* 1. Hero Header */}
       <section className="border-b border-sagi-border bg-gradient-to-b from-sagi-cream-soft to-sagi-cream">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10 text-center animate-sagi-fade-up">
-          <div className="inline-flex items-center gap-2 rounded-full bg-sagi-gold-100/90 border border-sagi-gold-500/25 px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sagi-brown-800">
-            <span className="h-2 w-2 rounded-full bg-sagi-gold-500" />
-            Katalog Produk Simpanan
-          </div>
-
-          <h1 className="mt-4 text-3xl sm:text-4xl lg:text-5xl font-extrabold text-sagi-brown-900 tracking-tight max-w-3xl mx-auto leading-[1.12]">
+          <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-sagi-brown-900 tracking-tight max-w-3xl mx-auto leading-[1.12]">
             Solusi Simpanan untuk Setiap Fase Pertumbuhan
           </h1>
 
@@ -104,9 +99,6 @@ export default function SavingsCatalogPage() {
                     ].join(' ')}
                   >
                     {product.categoryBadge}
-                  </span>
-                  <span className="font-mono text-[11px] font-semibold text-sagi-brown-500">
-                    KODE : {product.code}
                   </span>
                 </div>
 
